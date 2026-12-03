@@ -1,0 +1,2689 @@
+<!doctype html>
+<!--
+  竞赛雷达 / Contest Radar
+  © 2026 竞赛雷达维护者（公开版）
+  个人项目，非官方；内容来自公开来源，报名以官网为准。
+  Build: PUBLIC-2026
+-->
+<html lang="zh-CN" data-theme="ink" data-author="竞赛雷达维护者 · 公开版" data-build="PUBLIC-2026">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121714">
+<script>try{if(localStorage.getItem('radar-theme-v2')==='paper')document.documentElement.dataset.theme='paper';}catch(e){}</script>
+<meta name="description" content="竞赛雷达公开版：整理公开竞赛信息，按本地画像和资格提示排序；非官方，报名以官网为准。">
+<meta name="author" content="竞赛雷达维护者（公开版）">
+<meta name="copyright" content="© 2026 竞赛雷达维护者 · 公开版 · 保留所有权利">
+<meta name="generator" content="竞赛雷达 · PUBLIC-2026">
+<title>竞赛雷达 · 公开版</title>
+<style>
+:root{
+  --paper:#E9EAE1; --paper-2:#F3F4EC; --ink:#171D19; --ink-2:#3F4A43;
+  --muted:#59645C; --faint:#616A60; --rule:#C3C9BC; --rule-strong:#8E968A;
+  --seal:#A63A2A; --pine:#1F5B45; --ochre:#7A570F; --stone:#5F685E; --x:#5F675E;
+  --tint-S:#F2E3DD; --tint-A:#E4EEE6; --tint-B:#F3ECDA; --tint-C:#E2E5DD; --tint-X:#F0F0EA;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular","Menlo",monospace;
+  --ease:cubic-bezier(.2,.7,.3,1);
+  color-scheme:light;
+}
+html[data-theme="ink"]{
+  --paper:#121714; --paper-2:#1A201B; --ink:#E8E5D6; --ink-2:#BEC3B2;
+  --muted:#A3AA9C; --faint:#8A9388; --rule:#333B34; --rule-strong:#586258;
+  --seal:#E0785C; --pine:#85C2A5; --ochre:#D6A650; --stone:#A9B1A3; --x:#8A9388;
+  --tint-S:#261A17; --tint-A:#17251E; --tint-B:#251F14; --tint-C:#1B201B; --tint-X:#191D19;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:var(--seal);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px 80px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ── 报头 ───────────────────────────────────────────── */
+.masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+  padding:30px 0 20px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.mark{width:32px;height:32px;flex:none;color:var(--ink)}
+h1{font-family:var(--serif);font-size:31px;font-weight:700;line-height:1;letter-spacing:.1em;margin:0}
+.brand-sub{font-size:11px;letter-spacing:.16em;color:var(--muted);margin:7px 0 0}
+.byline{font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;color:var(--faint);margin:5px 0 0}
+.issue{text-align:right;flex:none}
+.issue-date{font-family:var(--serif);font-size:21px;line-height:1.1;letter-spacing:.04em;
+  font-variant-numeric:tabular-nums}
+.issue-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:5px}
+.theme{border:0;background:none;color:var(--muted);font-size:11px;letter-spacing:.12em;
+  padding:6px 0 2px;cursor:pointer;border-bottom:1px solid transparent}
+.theme:hover{color:var(--ink);border-bottom-color:var(--rule-strong)}
+.who{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  margin:0;padding:10px 0;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--rule)}
+.who-k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);flex:none}
+.who-text{flex:1;min-width:0}
+.who-note{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint)}
+
+/* ── 头条与今日判断 ─────────────────────────────────── */
+.lead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.75fr);
+  gap:56px;padding:52px 0 42px;align-items:start}
+.lead-main{min-width:0}
+.verdict{font-family:var(--serif);font-size:46px;font-weight:600;line-height:1.3;letter-spacing:.01em;
+  margin:0 0 18px;max-width:15em;text-wrap:balance}
+.verdict .num{font-variant-numeric:tabular-nums}
+.lead-note{margin:0;max-width:36em;color:var(--ink-2);font-size:14px;line-height:1.95}
+.lead-note b{font-weight:600;color:var(--ink)}
+.judge{border-top:1px solid var(--ink);padding-top:13px}
+.judge h3{font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--muted);margin:0 0 4px}
+.judge-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:10px 0 9px;border-bottom:1px solid var(--rule)}
+.judge-label{font-size:13px;color:var(--ink-2)}
+.judge-label i{font-style:normal;display:block;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.08em;color:var(--faint);margin-top:2px}
+.judge-num{font-family:var(--serif);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.judge-row.s .judge-num{color:var(--seal)}
+.judge-row.b .judge-num{color:var(--ochre)}
+.judge-row.c .judge-num{color:var(--stone)}
+.judge-foot{font-size:10.5px;color:var(--faint);margin:12px 0 0;font-family:var(--mono);letter-spacing:.04em;line-height:1.7}
+
+/* ── 匹配度剖面 ─────────────────────────────────────── */
+.scan{border-top:1px solid var(--ink);padding:14px 0 12px;margin-top:52px}
+.scan-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.strip{position:relative;height:112px;margin:16px 0 0;border-bottom:1px solid var(--rule)}
+.strip svg{display:block;width:100%;height:100%;overflow:visible;
+  animation:sweep 1.15s var(--ease) both}
+.strip .cut{position:absolute;left:0;right:0;border-top:1px dashed var(--ink-2);opacity:.6;pointer-events:none}
+.strip .cut span{position:absolute;right:0;top:-17px;padding-left:8px;background:var(--paper);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-2)}
+.b-S{fill:var(--seal)} .b-A{fill:var(--pine)} .b-B{fill:var(--ochre)}
+.b-C{fill:var(--stone);opacity:.55} .b-X{fill:var(--x);opacity:.35}
+.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:13px;
+  font-size:11.5px;color:var(--ink-2)}
+.legend .li{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:8px;height:8px;display:inline-block}
+.legend .sw.S{background:var(--seal)} .legend .sw.A{background:var(--pine)}
+.legend .sw.B{background:var(--ochre)} .legend .sw.C{background:var(--stone);opacity:.6}
+.legend .sw.X{background:var(--x);opacity:.5}
+.legend .n{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.legend .cap{margin-left:auto;color:var(--faint);font-size:10.5px;letter-spacing:.02em}
+
+/* ── 勾选 ───────────────────────────────────────────── */
+.pick{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;flex:none;
+  border:1px solid var(--rule-strong);background:none;cursor:pointer;position:relative}
+.pick:hover{border-color:var(--ink)}
+.pick:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pick:checked{background:var(--ink);border-color:var(--ink)}
+.pick:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+  border:solid var(--paper);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.pick-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);
+  cursor:pointer;user-select:none;white-space:nowrap;line-height:1.4}
+.pick-label:hover{color:var(--ink)}
+.pick-label .pick{width:14px;height:14px}
+.pick-label .pick:checked::after{left:4px;top:1px;width:4px;height:8px}
+.row-pick{position:absolute;left:0;top:50%;transform:translateY(-50%);width:28px;height:28px;
+  display:grid;place-items:center;cursor:pointer;z-index:1}
+
+/* ── 我的日历 ───────────────────────────────────────── */
+.cal{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);gap:44px;align-items:start}
+.cal-bar{display:flex;align-items:center;gap:14px;padding:10px 0 12px;border-bottom:1px solid var(--rule)}
+.cal-nav{display:flex;gap:4px;flex:none}
+.cal-arrow{width:28px;height:28px;border:1px solid var(--rule-strong);background:none;color:var(--ink-2);
+  font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.cal-arrow:hover{border-color:var(--ink);color:var(--ink)}
+.cal-month{flex:1;text-align:center;min-width:0}
+.cal-month .t{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.06em;line-height:1.2}
+.cal-month .s{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;color:var(--muted);margin-top:3px}
+.cal-today{border:0;background:none;color:var(--muted);font-size:10.5px;letter-spacing:.04em;cursor:pointer;
+  padding:3px 0;border-bottom:1px solid transparent;flex:none}
+.cal-today:hover{color:var(--ink);border-bottom-color:var(--rule-strong)}
+.cal-export{border:1px solid var(--rule-strong);background:none;color:var(--ink-2);font-family:var(--mono);
+  font-size:9.5px;letter-spacing:.03em;cursor:pointer;padding:4px 7px;flex:none;white-space:nowrap}
+.cal-export:hover{border-color:var(--ink);color:var(--ink)}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--rule)}
+.cal-week span{padding:7px 6px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint);text-align:right}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:78px;border-left:1px solid var(--rule)}
+.cal-day{position:relative;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:5px 5px 4px;overflow:hidden;background:var(--paper)}
+.cal-day.blank{background:var(--paper-2);opacity:.5}
+.cal-num{display:block;text-align:right;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.4}
+.cal-day.today{background:color-mix(in srgb,var(--seal) 5%,var(--paper))}
+.cal-day.today .cal-num{color:var(--seal);font-weight:700}
+.cal-chips{display:flex;flex-direction:column;gap:3px;margin-top:3px}
+.k-S{--c:var(--seal)} .k-A{--c:var(--pine)} .k-B{--c:var(--ochre)} .k-C{--c:var(--stone)} .k-X{--c:var(--x)}
+.cal-chip{display:block;padding:2px 4px 2px 5px;border-left:2px solid var(--c);
+  background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--ink-2);
+  font-size:10px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.cal-chip:hover{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
+.cal-chip .g{font-family:var(--mono);font-size:9px;color:var(--c);margin-right:3px}
+.cal-more{font-family:var(--mono);font-size:9px;color:var(--muted);padding-left:5px}
+.cal-dots{display:none;position:absolute;left:6px;right:6px;bottom:5px;align-items:center;gap:3px}
+.cal-dots i{display:block;width:6px;height:6px;background:var(--c)}
+.cal-dots em{font-style:normal;font-family:var(--mono);font-size:8.5px;color:var(--muted);margin-left:1px}
+.cal-side{border-top:1px solid var(--ink);padding-top:12px;min-width:0}
+.cal-side-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cal-side h3{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.04em;margin:0}
+.cal-side h3 span{font-variant-numeric:tabular-nums}
+.cal-clear{border:0;background:none;color:var(--muted);font-size:10.5px;letter-spacing:.04em;cursor:pointer;
+  padding:2px 0;border-bottom:1px solid transparent}
+.cal-clear:hover{color:var(--seal);border-bottom-color:var(--seal)}
+.cal-side-note{font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--muted);
+  margin:5px 0 8px;line-height:1.6}
+.cal-list{list-style:none;margin:0;padding:0;max-height:560px;overflow-y:auto;scrollbar-width:thin}
+.cal-item{display:grid;grid-template-columns:42px minmax(0,1fr) 22px;gap:10px;align-items:start;
+  padding:8px 0;border-bottom:1px solid var(--rule)}
+.cal-date{font-family:var(--mono);font-size:10px;color:var(--ink-2);padding-top:2px;line-height:1.4}
+.cal-date.past{color:var(--seal)}
+.cal-item-main{min-width:0}
+.cal-item-title{display:block;font-size:12px;font-weight:600;line-height:1.5;color:var(--ink);
+  text-decoration:none;overflow-wrap:anywhere}
+.cal-item-title:hover{text-decoration:underline;text-underline-offset:3px}
+.cal-item-meta{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.cal-remove{border:0;background:none;color:var(--faint);font-size:14px;line-height:1;cursor:pointer;padding:1px 0 0;width:22px;height:22px;text-align:center}
+.cal-remove:hover{color:var(--seal)}
+.cal-group{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--faint);
+  padding:12px 0 4px;border-bottom:1px solid var(--rule)}
+.cal-empty{font-size:12px;line-height:1.9;color:var(--muted);padding:14px 0;border-bottom:1px solid var(--rule)}
+.cal-tip{font-size:10px;line-height:1.8;color:var(--faint);margin:12px 0 0}
+.cal-fab{position:fixed;right:26px;bottom:26px;z-index:30;display:none;align-items:center;gap:9px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 13px;
+  font-family:var(--sans);font-size:11px;letter-spacing:.08em;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cal-fab.on{display:inline-flex}
+@media(max-width:760px){.cal-fab.near-profile{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}}
+.cal-fab .n{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.cal-fab:hover{background:var(--seal);border-color:var(--seal);color:var(--paper)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);
+  background:var(--ink);color:var(--paper);padding:8px 14px;font-size:12px;letter-spacing:.02em;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:calc(100% - 40px)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── 版块 ───────────────────────────────────────────── */
+.section{margin-top:58px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  border-top:1px solid var(--ink);padding-top:12px;margin-bottom:22px}
+.section-head h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:.08em;margin:0;line-height:1.2}
+.section-head .hint{font-size:11px;color:var(--muted);letter-spacing:.06em;font-family:var(--mono);text-align:right}
+
+/* ── 行动项 ─────────────────────────────────────────── */
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.action-grid.has-open{align-items:start}
+.action-grid.single{grid-template-columns:1fr;max-width:640px}
+.act{position:relative;background:var(--paper-2);border:1px solid var(--rule-strong);
+  padding:20px 22px 18px;display:flex;flex-direction:column;min-width:0}
+.act-top{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.seal{width:27px;height:27px;border:1px solid currentColor;display:grid;place-items:center;
+  font-family:var(--serif);font-size:14px;font-weight:700;line-height:1;flex:none}
+.seal.t-S{color:var(--seal)} .seal.t-A{color:var(--pine)}
+.seal.t-B{color:var(--ochre)} .seal.t-C{color:var(--stone)} .seal.t-X{color:var(--x)}
+.act-status{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.act-score{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.act h3{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.5;margin:0 0 15px}
+.act h3 a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-size:0 1px;background-position:0 100%;transition:background-size .25s var(--ease)}
+.act h3 a:hover{background-size:100% 1px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:11px 20px;margin:0 0 15px;
+  border-top:1px solid var(--rule);padding-top:13px}
+.facts dt{font-size:10px;letter-spacing:.16em;color:var(--faint);margin:0 0 3px}
+.facts dd{margin:0;font-size:13px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.facts .dd-date{font-family:var(--mono);font-size:12px;display:block}
+.facts .dd-days{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.facts .dd-days.soon{color:var(--seal);font-weight:600}
+.facts .dd-days.near{color:var(--ochre)}
+.why{margin:0 0 15px;color:var(--ink-2);font-size:12.5px;line-height:1.85}
+.act-flags{margin:0 0 14px;font-size:11px;color:var(--pine);line-height:1.7}
+.act-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:auto}
+.act-pick{margin-left:2px}
+.act-org{margin-left:auto;font-size:10px;color:var(--faint);font-family:var(--mono);letter-spacing:.02em;
+  max-width:45%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--ink);background:none;color:var(--ink);padding:7px 13px;
+  font-size:11.5px;letter-spacing:.04em;text-decoration:none;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.ghost{border-color:var(--rule-strong);color:var(--ink-2)}
+.btn.ghost:hover{background:none;color:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:5px 10px;font-size:10.5px}
+
+/* ── 工具线索 ──────────────────────────────────────── */
+.ai-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.ai-item{display:grid;grid-template-columns:22px 46px minmax(0,1fr) 84px 72px;gap:12px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--rule)}
+.ai-pick{display:grid;place-items:center;width:22px;height:28px;cursor:pointer}
+.ai-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-2);
+  border:1px solid var(--rule-strong);padding:3px 5px;text-align:center}
+.ai-main{min-width:0}
+.ai-title{font-size:14px;font-weight:600;line-height:1.5;display:block;overflow-wrap:anywhere;
+  text-decoration:none}
+.ai-title:hover{text-decoration:underline;text-underline-offset:3px}
+.ai-reason{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-deadline,.ai-fee{font-family:var(--mono);font-size:11px;color:var(--ink-2);text-align:right}
+.ai-fee{color:var(--muted)}
+.ai-more{margin-top:14px;display:flex;justify-content:flex-end}
+
+/* ── 全部条目 ───────────────────────────────────────── */
+.filters{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);padding-bottom:9px}
+.tabs{display:flex;gap:16px;flex-wrap:wrap}
+.tab{border:0;background:none;padding:3px 0;font-size:12.5px;color:var(--muted);
+  border-bottom:1px solid transparent;margin-bottom:-10px;padding-bottom:9px;cursor:pointer;letter-spacing:.02em}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .n{font-family:var(--mono);font-size:9.5px;margin-left:4px;color:var(--faint)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:190px;
+  border-bottom:1px solid var(--rule-strong);padding:2px 0}
+.search .k{flex:none;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.08em}
+.search input{border:0;background:none;outline:none;font-family:inherit;font-size:12.5px;
+  color:var(--ink);width:100%;padding:2px 0}
+.search input::placeholder{color:var(--muted);opacity:.85}
+.thead{display:grid;grid-template-columns:34px minmax(0,1fr) 110px 52px 22px;gap:16px;
+  padding:10px 4px 8px 32px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--faint)}
+.thead span:nth-child(3),.thead span:nth-child(4){text-align:right}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.row{position:relative;border-bottom:1px solid var(--rule);scroll-margin-top:70px}
+.row-main{display:grid;grid-template-columns:34px minmax(0,1fr) 110px 52px 22px;gap:16px;
+  align-items:center;width:100%;text-align:left;background:none;border:0;
+  padding:13px 4px 13px 32px;color:var(--ink);cursor:pointer;transition:background .12s}
+.row-main:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tier-tag{width:26px;height:26px;border:1px solid currentColor;display:grid;place-items:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;line-height:1}
+.tier-S{color:var(--seal)} .tier-A{color:var(--pine)} .tier-B{color:var(--ochre)}
+.tier-C{color:var(--stone)} .tier-X{color:var(--x)}
+.row-body{min-width:0}
+.row-title{display:block;font-size:14px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.row-meta{display:block;font-size:11px;color:var(--muted);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-mobile{display:none;font-size:10px}
+.row-time{font-family:var(--mono);font-size:11px;color:var(--ink-2);text-align:right;line-height:1.4}
+.row-time i{font-style:normal;display:block;font-size:9.5px;color:var(--muted)}
+.row-time.soon{color:var(--seal)} .row-time.soon i{color:var(--seal)}
+.row-score{font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.row-more{text-align:center;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.row.open .row-main{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.row.C .row-title{font-weight:500;color:var(--ink-2)}
+.row.X .row-title{font-weight:500;color:var(--muted)}
+.row.C .row-score,.row.X .row-score{color:var(--muted)}
+.dossier{display:none;padding:2px 4px 18px 82px}
+.row.open .dossier,.act .dossier.open{display:block}
+.act .dossier{margin:2px 0 10px;padding:2px 0 10px}
+.act .dossier.open{border-top:1px solid var(--rule);padding-top:11px}
+.act .dossier-foot .btn{display:none}
+.dossier-lead{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+.dossier-body{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.dossier-body h4{font-size:9.5px;letter-spacing:.16em;color:var(--faint);margin:0 0 4px;font-weight:600}
+.dossier-body ul{list-style:none;margin:0;padding:0}
+.dossier-body li{font-size:11.5px;line-height:1.75;color:var(--ink-2);padding-left:12px;position:relative}
+.dossier-body li:before{content:"·";position:absolute;left:0;color:var(--faint)}
+.dossier-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;
+  padding-top:10px;border-top:1px solid var(--rule);font-size:10px;color:var(--faint);font-family:var(--mono)}
+.empty{padding:46px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:2}
+.empty b{display:block;font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.more-wrap{display:flex;justify-content:center;margin-top:20px}
+.more{border:1px solid var(--rule-strong);background:none;color:var(--ink-2);
+  padding:8px 18px;font-size:11.5px;letter-spacing:.06em;cursor:pointer}
+.more:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── 页脚 ───────────────────────────────────────────── */
+footer{margin-top:64px;border-top:1px solid var(--ink);padding-top:18px}
+.foot-grid{display:grid;grid-template-columns:1.35fr 1fr .9fr;gap:40px}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
+footer a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+footer h4{font-size:9.5px;letter-spacing:.18em;color:var(--faint);margin:0 0 7px;font-weight:600}
+footer p{margin:0;font-size:11.5px;line-height:1.9;color:var(--ink-2);max-width:44em}
+.srcs{list-style:none;margin:0;padding:0}
+.srcs li{display:flex;align-items:baseline;gap:8px;font-size:11px;color:var(--ink-2);
+  padding:4px 0;border-bottom:1px solid var(--rule)}
+.srcs .ok{color:var(--pine)} .srcs .bad{color:var(--seal)}
+.srcs .cnt{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:auto}
+.colophon{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--faint);line-height:1.9}
+.credit{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.credit-seal{width:32px;height:32px;border:1px solid var(--seal);color:var(--seal);display:grid;place-items:center;
+  font-family:var(--serif);font-size:17px;line-height:1;flex:none}
+.credit-main{display:flex;flex-direction:column;line-height:1.35}
+.credit-main b{font-family:var(--serif);font-size:13px;letter-spacing:.08em;font-weight:600}
+.credit-main i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--faint);margin-top:2px}
+.credit-note{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--faint);text-align:right;line-height:1.7}
+.err{margin:12px 0 0;font-size:11.5px;color:var(--seal)}
+
+
+/* ── 等级底色 ───────────────────────────────────────── */
+.lv-S{--lv:var(--seal)} .lv-A{--lv:var(--pine)} .lv-B{--lv:var(--ochre)}
+.lv-C{--lv:var(--stone)} .lv-X{--lv:var(--x)}
+.act.lv-S{background:var(--tint-S);border-left:3px solid var(--seal)}
+.act.lv-A{background:var(--tint-A);border-left:3px solid var(--pine)}
+.act.lv-B{background:var(--tint-B);border-left:3px solid var(--ochre)}
+.act.lv-C{background:var(--tint-C);border-left:3px solid var(--stone)}
+.act.lv-X{background:var(--tint-X);border-left:3px solid var(--x)}
+.row.lv-S{background:var(--tint-S)}
+.row.lv-A{background:var(--tint-A)}
+.row.lv-B{background:var(--tint-B)}
+.row.lv-C{background:var(--tint-C)}
+.row.lv-X{background:var(--tint-X)}
+.ai-item.lv-S{background:color-mix(in srgb,var(--tint-S) 62%,transparent)}
+.ai-item.lv-A{background:color-mix(in srgb,var(--tint-A) 62%,transparent)}
+.ai-item.lv-B{background:color-mix(in srgb,var(--tint-B) 58%,transparent)}
+.ai-item.lv-C{background:color-mix(in srgb,var(--tint-C) 48%,transparent)}
+.ai-item.lv-X{background:color-mix(in srgb,var(--tint-X) 40%,transparent)}
+
+/* ── 我的画像 ───────────────────────────────────────── */
+.who-note a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-strong);padding-bottom:1px}
+.who-note a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.profile-card{border:1px solid var(--rule-strong);background:var(--paper-2);padding:20px 22px}
+.profile-fold{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.profile-fold[hidden]{display:none}
+.profile-summary{min-width:0;flex:1}
+.profile-summary .sum-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.profile-summary .sum-tag{font-size:10.5px;border:1px solid var(--rule-strong);padding:2px 6px;color:var(--ink-2)}
+.profile-summary .sum-tag.neg{color:var(--seal);border-color:color-mix(in srgb,var(--seal) 35%,var(--rule-strong))}
+.profile-summary p{margin:0;font-size:12.5px;line-height:1.8;color:var(--muted);max-width:60em}
+.profile-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"left right" "fb right";column-gap:40px;row-gap:14px;align-items:start}
+.profile-left{grid-area:left}
+.profile-right{grid-area:right}
+.profile-feedback{grid-area:fb}
+.profile-body[hidden]{display:none}
+.profile-label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--faint);margin-bottom:7px}
+#profileText{width:100%;min-height:126px;border:1px solid var(--rule-strong);background:var(--paper);
+  color:var(--ink);padding:10px 12px;font:inherit;font-size:13px;line-height:1.85;resize:vertical;outline:none}
+#profileText:focus{border-color:var(--ink)}
+#profileText::placeholder{color:var(--faint)}
+.profile-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.profile-actions .more{padding:6px 13px;font-size:10.5px}
+.profile-save{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.02em}
+.profile-feedback{margin-top:0;border-top:1px solid var(--rule);padding-top:10px}
+.fb-head{font-size:11.5px;color:var(--ink-2);line-height:1.7}
+.fb-head b{color:var(--ink);font-weight:600}
+.fb-head .auto{display:block;font-family:var(--mono);font-size:9px;color:var(--faint);margin-top:3px}
+.fb-group{margin-top:9px}
+.fb-title{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--faint);margin:0 0 4px}
+.fb-item{display:flex;gap:8px;align-items:baseline;padding:3px 0;font-size:10.5px;line-height:1.6;color:var(--muted)}
+.fb-item .t{flex:none;color:var(--ink);font-weight:600;min-width:4.5em}
+.fb-item .r{color:var(--faint);font-size:9.5px;line-height:1.5;overflow-wrap:anywhere}
+.fb-empty{font-size:10.5px;color:var(--faint);margin:6px 0 0;line-height:1.7}
+.profile-right-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--faint);margin-bottom:7px}
+.profile-tag-groups{max-height:600px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+.tag-group{margin-bottom:12px}
+.tag-group h4{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--faint);margin:0 0 5px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{border:1px solid var(--rule-strong);background:none;color:var(--ink-2);padding:4px 8px;
+  font:inherit;font-size:10.5px;line-height:1.4;cursor:pointer;white-space:nowrap}
+.tag:hover{border-color:var(--ink);color:var(--ink)}
+.tag.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tag.neg{color:var(--seal);border-color:color-mix(in srgb,var(--seal) 35%,var(--rule-strong))}
+.tag.neg:hover{border-color:var(--seal)}
+.tag.neg.on{background:var(--seal);border-color:var(--seal);color:var(--paper)}
+.tag i{font-style:normal;margin-left:2px;font-size:8px;opacity:.7}
+.profile-empty{font-size:11.5px;color:var(--faint);line-height:1.8;margin:0}
+
+
+/* ── 页面导航 / 上手 / 临近截止 / 等级筛选 ───────────── */
+.skip{position:fixed;left:14px;top:-64px;z-index:100;background:var(--ink);color:var(--paper);
+  padding:8px 12px;font-size:12px;text-decoration:none;transition:top .15s}
+.skip:focus{top:10px}
+.jump{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:0;
+  padding:8px 0;border-bottom:1px solid var(--rule);background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px)}
+.jump-links{display:flex;align-items:center;gap:18px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.jump-links::-webkit-scrollbar{display:none}
+.jump-links a{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);
+  text-decoration:none;padding:3px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.jump-links a:hover{color:var(--ink)}
+.jump-links a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.jump-top{flex:none;font-family:var(--mono);font-size:12px;color:var(--ink-2);text-decoration:none;
+  margin-left:14px;padding:2px 0 2px 14px;border-left:1px solid var(--rule)}
+.jump-top:hover{color:var(--ink)}
+.section,.lead,.scan,footer{scroll-margin-top:58px}
+.thead{position:sticky;top:38px;z-index:20;background:var(--paper)}
+.steps{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-top:20px;
+  font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.02em;line-height:1.7}
+.steps-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--faint);margin-right:2px}
+.steps a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.steps a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.steps b{color:var(--seal);font-weight:500;margin-right:3px}
+.steps-note{margin-left:auto;font-size:9px;color:var(--faint)}
+.deadline{margin-top:22px;border-top:1px solid var(--ink);padding-top:9px;min-width:0}
+.deadline[hidden]{display:none}
+.deadline-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);margin-bottom:5px}
+.deadline-list{display:flex;width:100%;max-width:100%;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--rule)}
+.dl{flex:1 0 150px;display:block;text-align:left;border:0;border-right:1px solid var(--rule);
+  background:none;padding:8px 10px 9px;cursor:pointer;font:inherit;color:var(--ink);min-width:0}
+.dl:first-child{padding-left:0}
+.dl:last-child{border-right:0}
+.dl:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dl-date{display:block;font-family:var(--mono);font-size:10px;color:var(--seal);letter-spacing:.04em}
+.dl-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:11.5px;line-height:1.55;margin-top:2px}
+.dl-meta{display:flex;align-items:center;gap:5px;margin-top:4px;font-family:var(--mono);font-size:9px;color:var(--faint)}
+.dl-dot{width:6px;height:6px;background:var(--lv);display:block}
+.dl-S{--lv:var(--seal)} .dl-A{--lv:var(--pine)} .dl-B{--lv:var(--ochre)} .dl-C{--lv:var(--stone)} .dl-X{--lv:var(--x)}
+.tier-filter{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 12px}
+.tf-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--faint);margin-right:4px}
+.tf{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule-strong);background:none;
+  padding:3px 7px;font-family:var(--mono);font-size:9.5px;line-height:1.4;color:var(--ink-2);cursor:pointer}
+.tf i{display:block;width:6px;height:6px;background:var(--lv)}
+.tf b{font-weight:400;color:var(--faint);margin-left:1px}
+.tf-S{--lv:var(--seal)} .tf-A{--lv:var(--pine)} .tf-B{--lv:var(--ochre)} .tf-C{--lv:var(--stone)} .tf-X{--lv:var(--x)}
+.tf:hover{border-color:var(--ink);color:var(--ink)}
+.tf.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tf.on b{color:var(--paper)}
+.tf-clear{border:0;background:none;font-family:var(--mono);font-size:9px;color:var(--seal);
+  cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:3px 2px}
+
+
+/* ── 账号 / 画像门槛 / 设置 / 教程 ─────────────────── */
+.acct{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:6px;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.02em}
+.acct a,.acct button{border:0;background:none;color:var(--ink-2);font-family:var(--mono);font-size:9px;
+  padding:1px 0;cursor:pointer;text-decoration:none;border-bottom:1px solid transparent}
+.acct a:hover,.acct button:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.acct .acct-user{color:var(--ink);max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-gate{display:flex;align-items:center;justify-content:space-between;gap:22px;
+  border:1px dashed var(--rule-strong);padding:16px 18px;background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.profile-gate[hidden]{display:none}
+.profile-gate b{font-family:var(--serif);font-size:16px;letter-spacing:.04em;font-weight:600}
+.profile-gate p{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8;max-width:52em}
+.profile-gate-act{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.profile-gate-act .btn{padding:7px 12px;font-size:10.5px}
+.profile-meta{display:flex;align-items:baseline;gap:10px 20px;flex-wrap:wrap;padding:0 0 14px;margin-bottom:14px;
+  border-bottom:1px solid var(--rule);font-size:11.5px;color:var(--ink-2)}
+.profile-meta[hidden]{display:none}
+.profile-meta span{display:inline-flex;align-items:baseline;gap:6px}
+.profile-meta b{font-weight:600;color:var(--ink)}
+.profile-meta i{font-style:normal;font-family:var(--mono);font-size:9px;color:var(--faint)}
+.profile-meta .pm-elig{font-family:var(--mono);font-size:9px;color:var(--pine)}
+.profile-meta .pm-edit{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--faint);
+  text-decoration:none;border-bottom:1px solid var(--rule-strong);padding-bottom:1px}
+.profile-meta .pm-edit:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-scrim{position:absolute;inset:0;background:rgba(10,14,11,.56);backdrop-filter:blur(3px)}
+.modal-card{position:relative;z-index:1;width:min(840px,100%);max-height:calc(100vh - 40px);overflow:auto;
+  background:var(--paper-2);border:1px solid var(--ink);padding:28px 30px 24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.modal-card:focus{outline:none}
+.modal-card h2{font-family:var(--serif);font-size:27px;margin:0 0 10px;letter-spacing:.04em}
+.modal-card h3{font-family:var(--serif);font-size:18px;margin:18px 0 8px}
+.modal-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--seal);margin:0 0 7px}
+.modal-x{position:absolute;right:14px;top:10px;border:1px solid var(--rule-strong);background:var(--paper-2);
+  -webkit-appearance:none;appearance:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;
+  padding:0;width:32px;height:32px;display:grid;place-items:center;box-shadow:none}
+.modal-x:focus-visible{outline:2px solid var(--seal);outline-offset:1px}
+.modal-x:hover{color:var(--ink)}
+.guide-lead{margin:0 0 16px;font-size:12.5px;color:var(--muted);line-height:1.85;max-width:60em}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.guide-step{border:1px solid var(--rule);padding:13px 14px 12px;background:var(--paper)}
+.guide-step svg{display:block;width:100%;height:76px;color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.3;
+  vector-effect:non-scaling-stroke;margin-bottom:6px}
+.guide-step .fill-soft{fill:color-mix(in srgb,var(--seal) 12%,transparent);stroke:currentColor}
+.guide-n{font-family:var(--mono);font-size:9px;color:var(--seal);letter-spacing:.12em}
+.guide-step h3{font-family:var(--serif);font-size:16px;margin:1px 0 4px}
+.guide-step p{margin:0;font-size:11px;color:var(--muted);line-height:1.8}
+.guide-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.guide-foot .btn{padding:7px 12px;font-size:10.5px}
+.guide-foot span{font-family:var(--mono);font-size:9px;color:var(--faint);margin-left:auto}
+.settings-card{width:min(620px,100%)}
+.set-h{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint);margin:16px 0 8px;font-weight:500}
+.bg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bg-opt{border:1px solid var(--rule-strong);background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink-2)}
+.bg-opt:hover{border-color:var(--ink)}
+.bg-opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.bg-sw{display:block;height:34px;border-bottom:1px solid var(--rule)}
+.bg-opt b{display:block;font-size:10.5px;padding:4px 6px 0}
+.bg-opt i{display:block;font-style:normal;font-family:var(--mono);font-size:8px;color:var(--faint);padding:0 6px 5px}
+.bg-paper{background:#E9EAE1}
+.bg-dawn{background:linear-gradient(135deg,#F4E7D5,#E8D4BE)}
+.bg-blueprint{background-color:#E7EEF2;background-image:linear-gradient(rgba(20,33,43,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(20,33,43,.12) 1px,transparent 1px);background-size:9px 9px}
+.bg-forest{background:radial-gradient(circle at 30% 20%,#DDE8D5,#C6D6BE)}
+.bg-rose{background:radial-gradient(circle at 70% 20%,#F2E2DF,#E4CBC6)}
+.set-check{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2);margin:9px 0;cursor:pointer}
+.set-check input{width:15px;height:15px;margin:0;accent-color:var(--seal)}
+.set-account{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+.set-account a,.set-account button{border:1px solid var(--rule-strong);background:none;color:var(--ink-2);
+  font-family:var(--mono);font-size:9px;padding:4px 8px;cursor:pointer;text-decoration:none}
+.set-account a:hover,.set-account button:hover{border-color:var(--ink);color:var(--ink)}
+.set-note{font-family:var(--mono);font-size:8.5px;color:var(--faint);line-height:1.8;margin:10px 0 0}
+.set-data{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.set-data .more{padding:5px 10px;font-size:10px}
+
+/* ── 背景主题 ──────────────────────────────────────── */
+html[data-bg="dawn"]{--paper:#F2E8DA;--paper-2:#FAF2E5;--ink:#241D16;--ink-2:#4A3E31;--muted:#6B5B49;
+  --faint:#7B6C5B;--rule:#CDBEA9;--rule-strong:#8F7E69;--seal:#9E3B2B;--pine:#2F5D46;--ochre:#79520F;
+  --stone:#5F5A50;--x:#6A645A}
+html[data-bg="dawn"] body{background:radial-gradient(circle at 10% 0%,rgba(214,166,80,.13),transparent 38%),
+  linear-gradient(180deg,#F4EBDD 0%,#EDE1D0 100%);background-attachment:fixed}
+html[data-theme="ink"][data-bg="dawn"]{--paper:#1D1712;--paper-2:#261E17;--ink:#F0E7D8;--ink-2:#D3C6B6;
+  --muted:#B6A996;--faint:#9C8F7C;--rule:#40352A;--rule-strong:#6A5B4A;--seal:#E0785C;--pine:#85C2A5}
+html[data-theme="ink"][data-bg="dawn"] body{background:radial-gradient(circle at 10% 0%,rgba(214,166,80,.08),transparent 42%),
+  linear-gradient(180deg,#1D1712,#17120E)}
+html[data-bg="grid"]{--paper:#E7EEF2;--paper-2:#F1F7FA;--ink:#14212B;--ink-2:#334957;--muted:#4F6572;
+  --faint:#657A86;--rule:#B9C8D0;--rule-strong:#7B929E;--seal:#A33A2A;--pine:#1F5B45;--ochre:#7A570F;
+  --stone:#586570;--x:#65727A}
+html[data-bg="grid"] body{background-color:var(--paper);
+  background-image:linear-gradient(rgba(20,33,43,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(20,33,43,.055) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+html[data-theme="ink"][data-bg="grid"]{--paper:#0F1A21;--paper-2:#16242C;--ink:#D9E8F0;--ink-2:#B5C8D3;
+  --muted:#93A8B4;--faint:#7B909C;--rule:#263943;--rule-strong:#48616E;--seal:#E0785C;--pine:#85C2A5}
+html[data-theme="ink"][data-bg="grid"] body{background-color:var(--paper);
+  background-image:linear-gradient(rgba(217,232,240,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(217,232,240,.055) 1px,transparent 1px);background-size:28px 28px}
+html[data-bg="forest"]{--paper:#E8ECE2;--paper-2:#F2F5EC;--ink:#1B241B;--ink-2:#354735;--muted:#536553;
+  --faint:#687968;--rule:#C2CBBB;--rule-strong:#7D8C78;--seal:#9E3B2B;--pine:#1F5B45;--ochre:#79520F;
+  --stone:#5D665A;--x:#68705F}
+html[data-bg="forest"] body{background:radial-gradient(circle at 85% 10%,rgba(47,93,70,.10),transparent 40%),
+  linear-gradient(180deg,#EDF1E7,#E2E9DB);background-attachment:fixed}
+html[data-theme="ink"][data-bg="forest"]{--paper:#121A13;--paper-2:#1A241B;--ink:#E0E8D8;--ink-2:#BFCCB7;
+  --muted:#9DAD94;--faint:#84947B;--rule:#2C392C;--rule-strong:#536653;--seal:#E0785C;--pine:#85C2A5}
+html[data-theme="ink"][data-bg="forest"] body{background:radial-gradient(circle at 85% 10%,rgba(133,194,165,.07),transparent 40%),
+  linear-gradient(180deg,#121A13,#0E150F)}
+html[data-bg="rose"]{--paper:#F0E7E5;--paper-2:#F8F0EE;--ink:#2A1D1D;--ink-2:#4C3737;--muted:#6B5252;
+  --faint:#7D6666;--rule:#D0C0BC;--rule-strong:#9B8580;--seal:#A33A2A;--pine:#2F5D46;--ochre:#79520F;
+  --stone:#625A58;--x:#6E6663}
+html[data-bg="rose"] body{background:radial-gradient(circle at 70% 0%,rgba(166,58,42,.09),transparent 40%),
+  linear-gradient(180deg,#F4EBE9,#EADDD9);background-attachment:fixed}
+html[data-theme="ink"][data-bg="rose"]{--paper:#1E1416;--paper-2:#281B1E;--ink:#EFE2E0;--ink-2:#D2BFBC;
+  --muted:#B6A09D;--faint:#9C8683;--rule:#402C2F;--rule-strong:#6A5053;--seal:#E0785C;--pine:#85C2A5}
+html[data-theme="ink"][data-bg="rose"] body{background:radial-gradient(circle at 70% 0%,rgba(224,120,92,.07),transparent 42%),
+  linear-gradient(180deg,#1E1416,#171012)}
+html[data-density="compact"] .section{margin-top:40px}
+html[data-density="compact"] .act{padding:17px 18px 15px}
+html[data-density="compact"] .row-main{padding-top:9px;padding-bottom:9px}
+html[data-density="compact"] .ai-item{padding-top:9px;padding-bottom:9px}
+html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{
+  animation:none!important;transition:none!important}
+
+
+.elig-badge{display:inline-block;font-family:var(--mono);font-size:8.5px;line-height:1.5;letter-spacing:.02em;
+  border:1px solid currentColor;padding:1px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.elig-badge.no{color:var(--seal);background:color-mix(in srgb,var(--seal) 7%,transparent)}
+.elig-badge.check{color:var(--ochre);background:color-mix(in srgb,var(--ochre) 7%,transparent)}
+.elig-badge.scope{color:var(--muted)}
+.act .elig-badge{margin-left:6px}
+.row.inelig .row-title{color:var(--muted)}
+.row.inelig .tier-tag{opacity:.72}
+.row.inelig{background-image:linear-gradient(90deg,color-mix(in srgb,var(--seal) 3%,transparent),transparent 40%)}
+.row-meta .elig-badge{font-size:8px;padding:0 4px}
+.dossier .elig-note{font-family:var(--mono);font-size:10px;color:var(--seal);margin:0 0 6px}
+
+
+.local-mode{font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.08em}
+.local-banner{display:block;margin:12px 0 0;border:1px solid color-mix(in srgb,var(--ochre) 45%,var(--rule));
+  background:color-mix(in srgb,var(--ochre) 7%,var(--paper-2));font-size:12px;line-height:1.8;color:var(--ink-2)}
+.notice-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 13px;font-size:12px}
+.notice-row + .notice-row{border-top:1px solid color-mix(in srgb,var(--ochre) 25%,var(--rule))}
+.notice-row.daily b{color:var(--pine)}
+.notice-row.local b{color:var(--seal)}
+.local-banner b{font-family:var(--serif);font-size:13px;color:var(--ink);flex:none;letter-spacing:.04em}
+.local-banner span{min-width:0}
+.local-banner strong{font-weight:600;color:var(--ink)}
+.local-elig{border:1px dashed var(--rule-strong);padding:13px 14px;margin:0 0 14px;background:color-mix(in srgb,var(--paper) 65%,transparent)}
+.local-elig-head h4{font-family:var(--serif);font-size:15px;margin:0 0 3px;font-weight:600;letter-spacing:.03em}
+.local-elig-head p{margin:0 0 10px;font-size:10.5px;color:var(--muted);line-height:1.8}
+.local-elig-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.local-elig-grid label{display:block;font-size:9px;color:var(--faint);letter-spacing:.04em}
+.local-elig-grid input,.local-elig-grid select{margin-top:3px;width:100%;border:1px solid var(--rule-strong);background:var(--paper-2);
+  color:var(--ink);padding:6px 7px;font-size:11px}
+.local-elig-grid .more{grid-column:auto;justify-self:start;padding:6px 10px;font-size:10px;white-space:nowrap}
+.local-elig-msg{font-family:var(--mono);font-size:8.5px;color:var(--pine);align-self:center;grid-column:span 2}
+.local-elig-note{font-family:var(--mono);font-size:8.5px;color:var(--faint);margin:7px 0 0;line-height:1.7}
+@media(max-width:900px){.local-elig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.local-elig-grid .more{grid-column:1/-1}.local-elig-msg{grid-column:1/-1}}
+@media(max-width:760px){.local-elig-grid{grid-template-columns:1fr}.notice-row{padding:8px 10px;font-size:11px;line-height:1.7}.local-banner b{font-size:12px}}
+
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.masthead,.who,.lead,.scan{animation:fade .5s var(--ease) both}
+.lead{animation-delay:.06s} .scan{animation-delay:.12s}
+
+@media(max-width:900px){
+  .lead{grid-template-columns:1fr;gap:30px;padding:38px 0 32px}
+  .judge{max-width:520px}
+  .action-grid{grid-template-columns:1fr}
+  .act h3{font-size:21px}
+  .cal{grid-template-columns:1fr;gap:30px}
+  .cal-list{max-height:none}
+  .profile-body{grid-template-columns:1fr;grid-template-areas:"left" "right" "fb";gap:22px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 18px 56px}
+  .masthead{padding:20px 0 15px;gap:14px}
+  h1{font-size:24px}
+  .brand-sub{display:none}
+  .byline{font-size:9px;color:var(--muted);letter-spacing:.1em;margin-top:4px}
+  .mark{width:26px;height:26px}
+  .issue-date{font-size:17px}
+  .issue-meta{font-size:9.5px}
+  .theme{font-size:10px;padding-top:4px}
+  .who{font-size:10.5px;line-height:1.7}
+  .who-note{display:none}
+  .jump{padding:7px 0}
+  .jump-links{gap:14px}
+  .jump-links a{font-size:9px}
+  .jump-top{margin-left:10px;padding-left:10px}
+  .steps{gap:4px 12px;margin-top:16px}
+  .steps-note{display:none}
+  .deadline{margin-top:18px}
+  .dl{flex:0 0 165px}
+  .tier-filter{gap:5px;margin:10px 0}
+  .verdict{font-size:31px;line-height:1.36;margin-bottom:14px}
+  .lead-note{font-size:13px;line-height:1.9}
+  .judge-row{padding:9px 0 8px}
+  .judge-num{font-size:27px}
+  .judge-label i{display:none}
+  .strip{height:84px;margin-top:13px}
+  .strip .cut span{top:-15px;font-size:9px}
+  .legend{gap:10px 13px;font-size:10.5px}
+  .legend .cap{margin-left:0;flex-basis:100%;font-size:9.5px;line-height:1.7}
+  .section{margin-top:42px}
+  .section-head{align-items:flex-start;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .section-head h2{font-size:21px}
+  .section-head .hint{font-size:9px;line-height:1.6;max-width:none;text-align:left;flex-basis:100%;margin-top:-4px}
+  .act{padding:16px 16px 15px}
+  .act h3{font-size:19px}
+  .facts{gap:10px 14px}
+  .facts dd{font-size:12px}
+  .act-org{display:none}
+  .ai-item{grid-template-columns:22px 48px minmax(0,1fr) 62px;gap:8px;padding:11px 0}
+  .ai-fee,.ai-reason{display:none}
+  .ai-title{font-size:13px}
+  .filters{gap:12px}
+  .tabs{gap:14px;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;white-space:nowrap}
+  .search{margin-left:0;width:100%;min-width:0}
+  .thead{display:none}
+  .row-main{grid-template-columns:28px minmax(0,1fr) 18px;gap:10px;padding:12px 0 12px 24px}
+  .row-pick{width:24px;height:24px}
+  .cal-bar{gap:8px;padding:8px 0 10px}
+  .cal-arrow{width:26px;height:26px;font-size:15px}
+  .cal-month .t{font-size:18px}
+  .cal-month .s{font-size:9px}
+  .cal-today{font-size:9.5px}
+  .cal-week span{font-size:8.5px;padding:6px 4px}
+  .cal-grid{grid-auto-rows:54px}
+  .cal-day{padding:4px}
+  .cal-num{font-size:9.5px}
+  .cal-chips{display:none}
+  .cal-dots{display:flex}
+  .cal-side h3{font-size:18px}
+  .cal-item{grid-template-columns:38px minmax(0,1fr) 22px;gap:8px}
+  .cal-item-title{font-size:12px}
+  .profile-card{padding:14px 14px}
+  .profile-fold{display:block}
+  .profile-fold .btn{margin-top:10px}
+  .profile-tag-groups{max-height:360px}
+  .profile-body{gap:22px}
+  #profileText{min-height:110px}
+  .credit{gap:10px}
+  .credit-note{flex-basis:100%;margin-left:0;text-align:left}
+  .profile-gate{display:block;padding:14px}
+  .profile-gate-act{margin-top:12px}
+  .profile-meta{gap:6px 14px;font-size:10.5px}
+  .profile-meta .pm-edit{margin-left:0}
+  .modal{padding:10px}
+  .modal-card{padding:22px 16px 18px;max-height:calc(100vh - 20px)}
+  .guide-grid{grid-template-columns:1fr}
+  .bg-grid{grid-template-columns:repeat(3,1fr)}
+  .acct{font-size:8.5px;gap:6px}
+  .cal-fab{right:16px;bottom:18px;padding:8px 11px}
+  .toast{bottom:72px;left:18px;right:18px;max-width:none;text-align:center;transform:translateY(14px)}
+  .toast.on{transform:none}
+  .row-time,.row-score{display:none}
+  .row-mobile{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:4px}
+  .row-title{font-size:13.5px}
+  .tier-tag{width:24px;height:24px;font-size:10px}
+  .dossier{padding:4px 0 16px 0}
+  .dossier-body{grid-template-columns:1fr;gap:9px}
+  .foot-grid{grid-template-columns:1fr;gap:24px}
+  .who-text{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  html[data-theme="ink"]{--paper:#fff;--paper-2:#fff;--ink:#111;--ink-2:#222;--muted:#555;
+    --faint:#777;--rule:#ccc;--rule-strong:#999;--seal:#8c2f22;--pine:#1d4d3b;--ochre:#6b4c0d;--stone:#555;--x:#777}
+  body{background:#fff}
+  .theme,.filters,.act-foot,.ai-more,.more-wrap,.dossier-foot .btn,.cal-fab,.toast,.jump,.steps,.deadline,.tier-filter,.acct,.modal{display:none}
+  .strip svg{animation:none}
+  .act,.row-main{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#actions">跳到今日行动</a>
+<div class="wrap" id="top">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor">
+        <circle cx="16" cy="16" r="14" stroke-width="1"/>
+        <circle cx="16" cy="16" r="9.5" stroke-width="1" opacity=".6"/>
+        <circle cx="16" cy="16" r="4.8" stroke-width="1" opacity=".35"/>
+        <path d="M16 16 27 7" stroke-width="1.3"/>
+        <circle cx="24.5" cy="9.5" r="1.7" fill="currentColor" stroke="none"/>
+      </svg>
+      <div>
+        <h1>竞赛雷达</h1>
+        <p class="brand-sub">公开竞赛信息 · 按本地画像排序</p>
+        <p class="byline">竞赛雷达维护者 · 公开版</p>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-date" id="issueDate"></div>
+      <div class="issue-meta" id="issueMeta"></div>
+      <div class="acct" id="accountSlot"><span class="local-mode">本地模式</span><button type="button" id="acctSettings">设置</button></div>
+      <button class="theme" id="theme" type="button" aria-pressed="true">日间</button>
+    </div>
+  </header>
+
+  <p class="who"><span class="who-k">我的画像</span><span class="who-text" id="whoText">本地模式 · 未设置画像</span><span class="who-note" id="whoNote"><a href="#profile">设置画像</a></span></p>
+
+  <nav class="jump" aria-label="页面目录">
+    <div class="jump-links">
+      <a href="#top" data-target="top" class="on" aria-current="location">今日</a>
+      <a href="#actions" data-target="actions">行动</a>
+      <a href="#profile" data-target="profile">画像</a>
+      <a href="#calendar" data-target="calendar">日历</a>
+      <a href="#all" data-target="all">清单</a>
+      <a href="#about" data-target="about">说明</a>
+      <a href="#guide" id="guideLink">教程</a>
+    </div>
+    <a class="jump-top" href="#top" aria-label="回到顶部">↑</a>
+  </nav>
+
+  <div class="local-banner" role="note">
+    <div class="notice-row daily">
+      <b>公开静态快照</b>
+      <span>本页内容会随维护更新；推荐为本站按公开信息整理，非官方结论。重要截止请自行保存。</span>
+    </div>
+    <div class="notice-row local">
+      <b>本地保存提醒</b>
+      <span>画像、资格、日历、背景只存当前浏览器，<strong>清缓存/换设备/隐私模式可能丢失</strong>，无法恢复；换设备前请在“设置”导出备份。</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="lead">
+      <div class="lead-main">
+        <h2 class="verdict" id="verdict"></h2>
+        <p class="lead-note" id="leadNote"></p>
+        <div class="steps" aria-label="使用步骤">
+          <span class="steps-k">怎么用</span>
+          <a href="#profile"><b>01</b> 写一句画像</a>
+          <a href="#actions"><b>02</b> 看行动项</a>
+          <a href="#calendar"><b>03</b> 勾进日历</a>
+          <span class="steps-note">不填画像也能看站点精选</span>
+        </div>
+        <div class="deadline" id="deadlineRail" hidden>
+          <div class="deadline-head"><span>接下来 7 天</span><span id="deadlineCount"></span></div>
+          <div class="deadline-list" id="deadlineList"></div>
+        </div>
+      </div>
+      <aside class="judge" aria-label="今日判断">
+        <h3>今日判断</h3>
+        <div id="judge"></div>
+        <p class="judge-foot" id="judgeFoot"></p>
+      </aside>
+    </section>
+
+    <section class="section" id="actions">
+      <div class="section-head">
+        <h2>行动项</h2>
+        <span class="hint" id="actionsHint"></span>
+      </div>
+      <div class="action-grid" id="actionGrid"></div>
+    </section>
+
+    <section class="section profile" id="profile">
+      <div class="section-head">
+        <h2>我的画像</h2>
+        <span class="hint" id="profileHint">画像只保存在本浏览器，不会上传</span>
+      </div>
+      <div class="profile-card">
+        <div class="profile-meta" id="profileMetaBar" hidden>
+          <span><b id="pmSchool"></b><i id="pmPlace"></i></span>
+          <span><b id="pmMajor"></b><i id="pmType"></i></span>
+          <span><b id="pmDegree"></b></span>
+          <span class="pm-elig" id="pmElig"></span>
+          <a class="pm-edit" href="#profile" id="pmEdit">编辑本地画像</a>
+        </div>
+          <div class="local-elig" id="localElig">
+            <div class="local-elig-head">
+              <h4>资格信息（选填 · 只存本浏览器）</h4>
+              <p>学校、学校类型、省市、专业、学科门类、学历、年级、学籍状态、培养方式、毕业年份都可以填；填得越全，限省/限校/限学历/限专业的判断越准。不填也能看站点精选。</p>
+            </div>
+            <div class="local-elig-grid">
+              <label>学校<input id="leSchool" maxlength="100" placeholder="例：示例大学"></label>
+              <label>学校类型<select id="leSchoolType"></select></label>
+              <label>学校所在省<select id="leProvince"></select></label>
+              <label>城市<input id="leCity" maxlength="40" placeholder="例：徐州"></label>
+              <label>专业<input id="leMajor" maxlength="80" placeholder="例：能源与动力工程"></label>
+              <label>学科门类<select id="leDiscipline"></select></label>
+              <label>学历<select id="leDegree"></select></label>
+              <label>年级<select id="leGrade"></select></label>
+              <label>学籍状态<select id="leStatus"></select></label>
+              <label>培养方式<select id="leEnrollment"></select></label>
+              <label>毕业年份<select id="leGradYear"></select></label>
+              <button class="more" id="leSave" type="button">保存本地资格</button>
+              <span class="local-elig-msg" id="leMsg" role="status" aria-live="polite"></span>
+            </div>
+            <p class="local-elig-note">这些信息不会上传；清除浏览器数据后需要重填。</p>
+          </div>
+        <div class="profile-fold" id="profileFold" hidden>
+          <div class="profile-summary" id="profileSummary"></div>
+          <button class="btn ghost" id="profileEdit" type="button">修改画像</button>
+        </div>
+        <div class="profile-body" id="profileBody">
+          <div class="profile-left">
+            <label class="profile-label" for="profileText">用一段话介绍自己</label>
+            <textarea id="profileText" rows="5" placeholder="例：我是能源类专业大一学生，对数学建模、能源经济、AI 和机器人感兴趣；想找免费、能组队的比赛，不想参加英语词汇和纯答题类。"></textarea>
+            <div class="profile-actions">
+              <button class="more" id="profileAnalyze" type="button">重新分析</button>
+              <button class="cal-clear" id="profileClear" type="button">清空画像</button>
+              <button class="more" id="profileCollapse" type="button" hidden>收起画像</button>
+              <span class="profile-save" id="profileSave" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="profile-right">
+            <div class="profile-right-head"><span>选择标签</span><span id="profileTagCount"></span></div>
+            <div class="profile-tag-groups" id="profileTagGroups"></div>
+          </div>
+          <div class="profile-feedback" id="profileFeedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calendar" id="calendar">
+      <div class="section-head">
+        <h2>我的日历</h2>
+        <span class="hint" id="calHint">勾选赛事，报名截止会落进月历</span>
+      </div>
+      <div class="cal">
+        <div class="cal-board">
+          <div class="cal-bar">
+            <div class="cal-nav">
+              <button class="cal-arrow" id="calPrev" type="button" aria-label="上个月">‹</button>
+              <button class="cal-arrow" id="calNext" type="button" aria-label="下个月">›</button>
+            </div>
+            <div class="cal-month"><span class="t" id="calTitle"></span><span class="s" id="calMonthNote"></span></div>
+            <button class="cal-export" id="calExport" type="button" title="把已选赛事截止日导出到手机/电脑日历">下载 .ics</button>
+            <button class="cal-today" id="calToday" type="button">回到本月</button>
+          </div>
+          <div class="cal-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div class="cal-grid" id="calGrid" aria-label="已选赛事的报名截止日历"></div>
+        </div>
+        <aside class="cal-side" aria-label="已选赛事">
+          <div class="cal-side-head">
+            <h3>已选 <span id="calCount">0</span> 个</h3>
+            <button class="cal-clear" id="calClear" type="button" hidden>清空</button>
+          </div>
+          <p class="cal-side-note" id="calSideNote"></p>
+          <ul class="cal-list" id="calList"></ul>
+          <div class="cal-empty" id="calEmpty">还没有勾选。<br>在下方条目左侧打勾，或点行动项里的“加入日历”。</div>
+          <p class="cal-tip" id="calTip"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="scan" aria-label="今日赛事匹配度分布">
+      <div class="scan-head">
+        <span id="scanTitle"></span>
+        <span>柱高 = 站点匹配分 · 不含外部线索</span>
+      </div>
+      <div class="strip" id="strip"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="section" id="all">
+      <div class="section-head">
+        <h2>全部条目</h2>
+        <span class="hint">底色 = 等级 · 勾选左侧方框加入日历 · 点开一行核对依据</span>
+      </div>
+      <div class="filters">
+        <div class="tabs" id="tabs" role="group" aria-label="筛选"></div>
+        <label class="search"><span class="k">搜索</span><input id="q" type="search" placeholder="赛事、主办方、标签" aria-label="搜索赛事" autocomplete="off"></label>
+      </div>
+      <div class="tier-filter" id="tierFilter" role="group" aria-label="按等级筛选"></div>
+      <div class="thead" aria-hidden="true"><span>等级</span><span>赛事 · 主办</span><span>截止</span><span id="scoreHead">匹配</span><span></span></div>
+      <ol class="rows" id="list"></ol>
+      <div class="more-wrap" id="moreWrap" hidden><button class="more" id="more" type="button"></button></div>
+    </section>
+  </main>
+
+  <footer id="about">
+    <div class="foot-grid">
+      <div>
+        <h4>分级说明</h4>
+        <p>S/A/B 是本站按公开信息做的优先级，不是官方结论，也不是对赛事本站分的判决。S 表示优先关注，A 表示值得关注，B 表示可作备选但需核实；信息不足或非赛事内容不进入公开列表。报名前以官网和学校通知为准。</p>
+        <p class="err" id="errors" hidden></p>
+      </div>
+      <div>
+        <h4>数据来源</h4>
+        <ul class="srcs" id="srcs"></ul>
+      </div>
+      <div>
+        <h4>使用与隐私</h4>
+        <p>画像、资格信息、日历勾选和背景只保存在本浏览器，不上传；<b>清缓存、换设备、隐私模式或重装浏览器都可能丢失</b>。换设备前在“设置”里导出备份；日历可导出 .ics。外部链接/聚合站只作线索，报名以官网为准。</p>
+        <p><a href="#profile">设置画像</a> · <a href="#calendar">我的日历</a> · <a href="#all">全部条目</a></p>
+      </div>
+    </div>
+    <div class="credit" aria-label="维护与版权">
+      <span class="credit-seal" aria-hidden="true">雷</span>
+      <span class="credit-main"><b id="creditName">竞赛雷达维护者</b><i id="creditSchool">非官方个人项目</i></span>
+      <span class="credit-note">© 2026 · 个人项目，非官方；内容来自公开来源，报名以官网为准</span>
+    </div>
+    <div class="colophon" id="colophon"></div>
+  </footer>
+
+  <div class="modal" id="guideModal" hidden>
+    <div class="modal-scrim" data-close="guide"></div>
+    <section class="modal-card guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <button class="modal-x" type="button" data-close="guide" aria-label="关闭教程">×</button>
+      <p class="modal-kicker">使用教程 · 图文版</p>
+      <h2 id="guideTitle">四步用起来</h2>
+      <p class="guide-lead">不用登录。先填一段本地画像，再选填学校/省市/学历/年级，就能按画像和资格筛；所有内容只存当前浏览器。</p>
+      <div class="guide-grid">
+        <article class="guide-step">
+          <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="12" y="8" width="96" height="64" rx="2"/><path d="M12 24h96"/><circle cx="24" cy="16" r="2"/><path d="M24 36h48M24 46h72M24 56h34"/><path d="M78 46h18v14H78z" class="fill-soft"/></svg>
+          <span class="guide-n">01</span><h3>填本地画像</h3>
+          <p>写一段兴趣/目标，系统自动给标签；也可以直接点标签。只存本浏览器，不上传。</p>
+        </article>
+        <article class="guide-step">
+          <svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="32" cy="30" r="12"/><path d="M18 62c2-13 8-19 14-19s12 6 14 19"/><path d="M52 20h54M52 32h42M52 44h54M52 56h30"/><path d="M96 44l6 6-14 14-7 1 1-7z" class="fill-soft"/></svg>
+          <span class="guide-n">02</span><h3>选填资格信息</h3>
+          <p>学校、学校类型、省市、专业、学科门类、学历、年级、学籍状态、培养方式、毕业年份都可选填；填了才能按相应限制筛。</p>
+        </article>
+        <article class="guide-step">
+          <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="12" width="100" height="58" rx="2"/><path d="M10 28h100M34 12v58M58 12v58M82 12v58"/><path d="M34 44h24M34 56h48" class="fill-soft"/></svg>
+          <span class="guide-n">03</span><h3>看行动项，勾日历</h3>
+          <p>行动项只保留资格相符、匹配高的赛事；点“加入日历”后按截止日排期，还能把日历导出为 .ics 导入手机。</p>
+        </article>
+        <article class="guide-step">
+          <svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="38" r="22"/><circle cx="40" cy="38" r="8" class="fill-soft"/><path d="M70 24h38M70 38h30M70 52h38"/><path d="M84 60l6 8 12-16" class="fill-soft"/></svg>
+          <span class="guide-n">04</span><h3>换背景，注意会丢</h3>
+          <p>“设置”里有五种背景、紧凑列表和减少动效；换设备前用“导出备份 JSON”，清缓存/换设备会丢本地数据。</p>
+        </article>
+      </div>
+      <div class="guide-foot"><a class="btn" href="#profile" data-close="guide">去填画像</a><a class="btn ghost" href="#about" data-close="guide">查看隐私说明</a><span>信息只存本浏览器，可能不会保留。</span></div>
+    </section>
+  </div>
+
+  <div class="modal" id="settingsModal" hidden>
+    <div class="modal-scrim" data-close="settings"></div>
+    <section class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-x" type="button" data-close="settings" aria-label="关闭设置">×</button>
+      <p class="modal-kicker">个性化</p>
+      <h2 id="settingsTitle">设置</h2>
+      <h3 class="set-h">页面背景</h3>
+      <div class="bg-grid" id="bgGrid">
+        <button type="button" class="bg-opt" data-bg="paper"><span class="bg-sw bg-paper"></span><b>纸面</b><i>默认</i></button>
+        <button type="button" class="bg-opt" data-bg="dawn"><span class="bg-sw bg-dawn"></span><b>晨雾</b><i>暖</i></button>
+        <button type="button" class="bg-opt" data-bg="grid"><span class="bg-sw bg-blueprint"></span><b>蓝图</b><i>网格</i></button>
+        <button type="button" class="bg-opt" data-bg="forest"><span class="bg-sw bg-forest"></span><b>苔原</b><i>绿</i></button>
+        <button type="button" class="bg-opt" data-bg="rose"><span class="bg-sw bg-rose"></span><b>玫瑰</b><i>红</i></button>
+      </div>
+      <label class="set-check"><input type="checkbox" id="densityToggle"> 紧凑列表（适合一次看更多）</label>
+      <label class="set-check"><input type="checkbox" id="motionToggle"> 减少动效</label>
+      <h3 class="set-h">本地数据备份</h3>
+      <p class="set-note">换设备、清缓存或重装浏览器前，先导出 JSON；导入会覆盖当前本地画像、资格、日历和背景。</p>
+      <div class="set-data">
+        <button type="button" class="more" id="exportData">导出备份 JSON</button>
+        <button type="button" class="more" id="importData">导入备份</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+      <p class="set-note" id="dataMsg" role="status" aria-live="polite"></p>
+      <div class="set-account" id="settingsAccount"></div>
+      <p class="set-note" id="settingsNote">所有设置只存本浏览器；清除缓存、换设备或隐私模式会恢复默认。</p>
+    </section>
+  </div>
+
+  <button class="cal-fab" id="calFab" type="button" aria-label="打开我的日历"><span>日历</span><span class="n" id="calFabN">0</span></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+const DATA = {"title":"竞赛雷达 · 公开版","date":"2026-12-02 08:31","generated_at":"2026-12-02T08:31:05+08:00","stats":{"total":25,"contests":25,"platform_contests":25,"video_relevant":0,"tiers":{"S":2,"A":0,"B":23,"C":0,"X":0},"recommended":2,"video_leads":0,"ai_all":0,"ai_leads":0,"ai_a":0,"ai_b":0,"ai_c":0,"paid":13,"free":5,"fee_unknown":7,"quiz":0,"water":0,"strong_water":0,"water_ratio":0,"strong_water_ratio":0,"paid_ratio":0.52,"quiz_ratio":0,"source_counts":{"公开通知":1,"我爱竞赛网":8,"赛氪":16},"source_meta":{}},"events":[{"id":"manual:energy-economics-13","source":"manual","source_name":"公开通知","source_id":"energy-economics-13","title":"第十三届全国大学生能源经济学术创意大赛","url":"https://energy.qibebt.ac.cn/eneco/contribution/index.html#/index","organizer":"全国大学生能源经济学术创意大赛组委会","author":"全国大学生能源经济学术创意大赛组委会","level":"全国性","category":"商业/管理","deadline":"2026-12-16","start_date":null,"days_left":14,"fee":0.0,"fee_text":"免费","summary":"全国大学生能源经济学术创意大赛组委会 · 全国性 · 费用免费","published_at":null,"tier":"S","score":100,"quality_score":90.0,"recommend":true,"scope_limited":false,"labels":["公开来源"],"tags":["公开来源","商业/管理","全国性"],"detail_fetched":true,"source_urls":["https://energy.qibebt.ac.cn/eneco/contribution/index.html#/index"],"verified_at":"2026-12-01","scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"wocai:24183","source":"wocai","source_name":"我爱竞赛网","source_id":"24183","title":"美赛通知 | 2027年美国大学生数学建模竞赛（MCM/ICM）报名通知！附历年优秀论文汇总","url":"https://contest.comap.com/undergraduate/contests/index.html","organizer":"美国数学及其应用联合会","author":"美国数学及其应用联合会","level":"其他","category":"数学建模","deadline":"2027-01-28","start_date":null,"days_left":57,"fee":null,"fee_text":"未标明","summary":"美国数学及其应用联合会 · 其他 · 费用未标明","published_at":null,"tier":"S","score":93.0,"quality_score":90.0,"recommend":true,"scope_limited":false,"labels":[],"tags":["数学建模","其他"],"detail_fetched":true,"source_urls":["https://www.52jingsai.com/article-24183-1.html","https://contest.comap.com/undergraduate/contests/index.html"],"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:62224","source":"saikr","source_name":"赛氪","source_id":"62224","title":"2026年第四届“创思杯”安徽省数学建模高校联赛","url":"https://www.saikr.com/vse/62224","organizer":"安徽建筑大学数学建模协会、安徽大学数学建模协会","author":"安徽建筑大学数学建模协会、安徽大学数学建模协会","level":"校级","category":"数学建模","deadline":"2026-12-03","start_date":"2026-12-04","days_left":1,"fee":0.0,"fee_text":"免费","summary":"安徽建筑大学数学建模协会、安徽大学数学建模协会 · 校级 · 费用免费 · 限特定学校","published_at":"2026-11-29T00:00:00+08:00","tier":"B","score":73.0,"quality_score":70.0,"recommend":false,"scope_limited":true,"labels":["数学建模"],"tags":["数学建模","校级"],"detail_fetched":true,"scope_region":"安徽","scope_region_type":"province","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"限安徽高校","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"wocai:23928","source":"wocai","source_name":"我爱竞赛网","source_id":"23928","title":"【报名通知】2026年第九届华教杯大学生数学","url":"https://www.52jingsai.com/article-23928-1.html","organizer":"华教杯大学生数学竞赛组委会","author":"华教杯大学生数学竞赛组委会","level":"其他","category":"综合/其他","deadline":"2026-12-04","start_date":null,"days_left":2,"fee":60.0,"fee_text":"60元","summary":"华教杯大学生数学竞赛组委会 · 其他 · 费用60元","published_at":null,"tier":"B","score":53.5,"quality_score":56.5,"recommend":false,"scope_limited":false,"labels":[],"tags":["综合/其他","其他"],"detail_fetched":true,"source_urls":["https://www.52jingsai.com/article-23928-1.html"],"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"wocai:23523","source":"wocai","source_name":"我爱竞赛网","source_id":"23523","title":"【翻译竞赛】2026年创研杯大学生英语翻译竞","url":"https://cycupzt.52jingsai.com/","organizer":"华夏文化促进会素质教育委员会","author":"华夏文化促进会素质教育委员会","level":"全国性","category":"英语/翻译","deadline":"2026-12-05","start_date":null,"days_left":3,"fee":null,"fee_text":"未标明","summary":"华夏文化促进会素质教育委员会 · 全国性 · 费用未标明","published_at":null,"tier":"B","score":65.5,"quality_score":60.5,"recommend":false,"scope_limited":false,"labels":[],"tags":["英语/翻译","全国性"],"detail_fetched":true,"source_urls":["https://www.52jingsai.com/article-23523-1.html","https://cycupzt.52jingsai.com/"],"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:59855","source":"saikr","source_name":"赛氪","source_id":"59855","title":"【12.11截止报名】2026年全国大学生英语翻译大赛","url":"https://www.saikr.com/vse/59855","organizer":"高等学校大学外语教学研究会、全国高等师范院校外语教学与研究协作组","author":"高等学校大学外语教学研究会、全国高等师范院校外语教学与研究协作组","level":"全国性","category":"英语/翻译","deadline":"2026-12-11","start_date":"2026-11-12","days_left":9,"fee":39.0,"fee_text":"39元","summary":"高等学校大学外语教学研究会、全国高等师范院校外语教学与研究协作组 · 全国性 · 费用39元","published_at":"2026-09-01T00:00:00+08:00","tier":"B","score":62.5,"quality_score":57.5,"recommend":false,"scope_limited":false,"labels":["大英赛主办方"],"tags":["大英赛主办方","英语/翻译","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:59873","source":"saikr","source_name":"赛氪","source_id":"59873","title":"2026年第二届计算机能力竞赛暨城市联赛（冬季赛）——算法编程赛道","url":"https://www.saikr.com/vse/59873","organizer":"大连市计算机学会、苏州市计算机学会、天津市计算机学会","author":"大连市计算机学会、苏州市计算机学会、天津市计算机学会","level":"全国性","category":"程序设计/算法","deadline":"2026-12-18","start_date":"2026-12-19","days_left":16,"fee":50.0,"fee_text":"50元","summary":"大连市计算机学会、苏州市计算机学会、天津市计算机学会 · 全国性 · 费用50元","published_at":"2026-09-01T00:00:00+08:00","tier":"B","score":67.5,"quality_score":62.5,"recommend":false,"scope_limited":false,"labels":["10道题目","现金奖励"],"tags":["10道题目","现金奖励","程序设计/算法","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:60031","source":"saikr","source_name":"赛氪","source_id":"60031","title":"2026华智·高校大学生数据分析大赛","url":"https://www.saikr.com/vse/60031","organizer":"中国国土经济学会产业创新专业委员会、中国移动通信联合会教育与科学技术研究院","author":"中国国土经济学会产业创新专业委员会、中国移动通信联合会教育与科学技术研究院","level":"全国性","category":"人工智能/数据","deadline":"2026-12-19","start_date":"2026-12-19","days_left":17,"fee":null,"fee_text":"未标明","summary":"中国国土经济学会产业创新专业委员会、中国移动通信联合会教育与科学技术研究院 · 全国性 · 费用未标明","published_at":"2026-09-16T09:00:00+08:00","tier":"B","score":67.0,"quality_score":56.0,"recommend":false,"scope_limited":false,"labels":["数据分析","客观题"],"tags":["数据分析","客观题","人工智能/数据","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:58902","source":"saikr","source_name":"赛氪","source_id":"58902","title":"【省赛报名】第九届大学生普通话挑战赛（NPCCS）","url":"https://www.saikr.com/vse/58902","organizer":"中华出版促进会全媒体人才专业委员会、中国广播影视培训网、北京新视听国际传媒中心","author":"中华出版促进会全媒体人才专业委员会、中国广播影视培训网、北京新视听国际传媒中心","level":"全国性","category":"综合/其他","deadline":"2026-12-20","start_date":"2026-12-20","days_left":18,"fee":49.0,"fee_text":"49元","summary":"中华出版促进会全媒体人才专业委员会、中国广播影视培训网、北京新视听国际传媒中心 · 全国性 · 费用49元","published_at":"2026-08-11T00:00:00+08:00","tier":"B","score":63.0,"quality_score":58.0,"recommend":false,"scope_limited":false,"labels":["线上参赛","省赛","文学"],"tags":["线上参赛","省赛","文学","综合/其他","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:55858","source":"saikr","source_name":"赛氪","source_id":"55858","title":"茶艺大赛","url":"https://www.saikr.com/vse/55858","organizer":"中国诗书画研究会陕西分会","author":"中国诗书画研究会陕西分会","level":"全国性","category":"文化/知识","deadline":"2026-12-20","start_date":"2026-12-01","days_left":18,"fee":50.0,"fee_text":"50元","summary":"中国诗书画研究会陕西分会 · 全国性 · 费用50元","published_at":"2026-12-01T00:00:00+08:00","tier":"B","score":61.0,"quality_score":56.0,"recommend":false,"scope_limited":false,"labels":["茶文化","AI视频创作","文化传承"],"tags":["茶文化","AI视频创作","文化传承","文化/知识","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:60437","source":"saikr","source_name":"赛氪","source_id":"60437","title":"全国大学生诗词朗诵大赛","url":"https://www.saikr.com/vse/60437","organizer":"中国诗书画研究会陕西分会、全国大学生诗词朗诵大赛组织委员会、西安两仪文化","author":"中国诗书画研究会陕西分会、全国大学生诗词朗诵大赛组织委员会、西安两仪文化","level":"全国性","category":"综合/其他","deadline":"2026-12-20","start_date":"2026-12-01","days_left":18,"fee":39.0,"fee_text":"39元","summary":"中国诗书画研究会陕西分会、全国大学生诗词朗诵大赛组织委员会、西安两仪文化 · 全国性 · 费用39元","published_at":"2026-12-01T00:00:00+08:00","tier":"B","score":61.0,"quality_score":56.0,"recommend":false,"scope_limited":false,"labels":["诗词朗诵"],"tags":["诗词朗诵","综合/其他","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:62197","source":"saikr","source_name":"赛氪","source_id":"62197","title":"2026年第十六届亚太地区大学生数学建模竞赛之五岳杯量子计算数学建模挑战赛","url":"https://www.saikr.com/vse/62197","organizer":"中国国际科技促进会物联网工作委员会、北京图象图形学学会、中国移动云能力中心、亚太地区大学生数学建模竞赛组委会","author":"中国国际科技促进会物联网工作委员会、北京图象图形学学会、中国移动云能力中心、亚太地区大学生数学建模竞赛组委会","level":"全国性","category":"数学建模","deadline":"2026-12-24","start_date":"2026-12-24","days_left":22,"fee":100.0,"fee_text":"100元","summary":"中国国际科技促进会物联网工作委员会、北京图象图形学学会、中国移动云能力中心、亚太地区大学生数学建模竞赛组委会 · 全国性 · 费用100元","published_at":"2026-11-11T00:00:00+08:00","tier":"B","score":71.0,"quality_score":60.0,"recommend":false,"scope_limited":false,"labels":["量子计算","数学建模"],"tags":["量子计算","数学建模","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:62238","source":"saikr","source_name":"赛氪","source_id":"62238","title":"2026秋季启元人工智能大赛","url":"https://www.saikr.com/vse/62238","organizer":"启元实验室智能计算研究部","author":"启元实验室智能计算研究部","level":"全国性","category":"人工智能/数据","deadline":"2026-12-25","start_date":"2026-11-25","days_left":23,"fee":null,"fee_text":"未标明","summary":"启元实验室智能计算研究部 · 全国性 · 费用未标明","published_at":"2026-11-25T00:00:00+08:00","tier":"B","score":71.0,"quality_score":60.0,"recommend":false,"scope_limited":false,"labels":["21万+奖金","提供算力","可跨校组队"],"tags":["21万+奖金","提供算力","可跨校组队","人工智能/数据","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:60455","source":"saikr","source_name":"赛氪","source_id":"60455","title":"第二届“国研中西杯”大学生宪法知识大赛","url":"https://www.saikr.com/vse/60455","organizer":"中国西部研究与发展促进会教育工作委员会 ","author":"中国西部研究与发展促进会教育工作委员会 ","level":"全国性","category":"文化/知识","deadline":"2026-12-26","start_date":"2026-12-26","days_left":24,"fee":49.0,"fee_text":"49元","summary":"中国西部研究与发展促进会教育工作委员会  · 全国性 · 费用49元","published_at":"2026-10-14T11:00:00+08:00","tier":"B","score":61.0,"quality_score":56.0,"recommend":false,"scope_limited":false,"labels":["宪法","线上考试","客观题考察"],"tags":["宪法","线上考试","客观题考察","文化/知识","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"wocai:24111","source":"wocai","source_name":"我爱竞赛网","source_id":"24111","title":"第二十五届“文治杯”大学生写作大赛","url":"https://www.52jingsai.com/article-24111-1.html","organizer":"上海交通大学国家大学生文化素质教育基地、上海交通大学人文学院","author":"上海交通大学国家大学生文化素质教育基地、上海交通大学人文学院","level":"全国性","category":"综合/其他","deadline":"2026-12-31","start_date":null,"days_left":29,"fee":0.0,"fee_text":"免费","summary":"上海交通大学国家大学生文化素质教育基地、上海交通大学人文学院 · 全国性 · 费用免费 · 获奖范围请核实","published_at":null,"tier":"B","score":72.5,"quality_score":67.5,"recommend":false,"scope_limited":false,"labels":[],"tags":["综合/其他","全国性"],"detail_fetched":true,"source_urls":["https://www.52jingsai.com/article-24111-1.html"],"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"wocai:23867","source":"wocai","source_name":"我爱竞赛网","source_id":"23867","title":"第五届“屈原杯”诗歌征集","url":"https://www.52jingsai.com/article-23867-1.html","organizer":"中国诗歌学会、中共秭归县委宣传部","author":"中国诗歌学会、中共秭归县委宣传部","level":"其他","category":"综合/其他","deadline":"2026-12-31","start_date":null,"days_left":29,"fee":0.0,"fee_text":"免费","summary":"中国诗歌学会、中共秭归县委宣传部 · 其他 · 费用免费","published_at":null,"tier":"B","score":65.5,"quality_score":68.5,"recommend":false,"scope_limited":false,"labels":[],"tags":["综合/其他","其他"],"detail_fetched":true,"source_urls":["https://www.52jingsai.com/article-23867-1.html"],"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:59815","source":"saikr","source_name":"赛氪","source_id":"59815","title":"2026年高校大学生AI服务技能大赛-专业赛道","url":"https://www.saikr.com/vse/59815","organizer":"中国对外贸易经济合作企业协会国际商务与语言服务工作委员会","author":"中国对外贸易经济合作企业协会国际商务与语言服务工作委员会","level":"全国性","category":"综合/其他","deadline":"2026-12-31","start_date":"2026-08-17","days_left":29,"fee":50.0,"fee_text":"50元","summary":"中国对外贸易经济合作企业协会国际商务与语言服务工作委员会 · 全国性 · 费用50元","published_at":"2026-08-17T00:00:00+08:00","tier":"B","score":61.0,"quality_score":56.0,"recommend":false,"scope_limited":false,"labels":[],"tags":["综合/其他","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:58397","source":"saikr","source_name":"赛氪","source_id":"58397","title":"2026 “AI生成世界”— AI图像图形技术创新大赛【AI生成图像赛道】","url":"https://www.saikr.com/vse/58397","organizer":"中国图像图形学会","author":"中国图像图形学会","level":"全国性","category":"综合/其他","deadline":"2026-12-31","start_date":"2026-11-04","days_left":29,"fee":50.0,"fee_text":"50元","summary":"中国图像图形学会 · 全国性 · 费用50元","published_at":"2026-08-31T00:00:00+08:00","tier":"B","score":61.0,"quality_score":56.0,"recommend":false,"scope_limited":false,"labels":["AIGC"],"tags":["AIGC","综合/其他","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:58398","source":"saikr","source_name":"赛氪","source_id":"58398","title":"2026 “AI生成世界”— AI图像图形技术创新大赛【AI生成视频赛道】","url":"https://www.saikr.com/vse/58398","organizer":"中国图像图形学会","author":"中国图像图形学会","level":"全国性","category":"综合/其他","deadline":"2026-12-31","start_date":"2026-11-04","days_left":29,"fee":50.0,"fee_text":"50元","summary":"中国图像图形学会 · 全国性 · 费用50元","published_at":"2026-08-31T00:00:00+08:00","tier":"B","score":61.0,"quality_score":56.0,"recommend":false,"scope_limited":false,"labels":["AIGC"],"tags":["AIGC","综合/其他","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"wocai:24053","source":"wocai","source_name":"我爱竞赛网","source_id":"24053","title":"2026中国自行车电动自行车设计大赛","url":"http://www.china-bicycle.com/","organizer":"中国自行车协会","author":"中国自行车协会","level":"其他","category":"设计/艺术","deadline":"2026-12-31","start_date":null,"days_left":29,"fee":null,"fee_text":"未标明","summary":"中国自行车协会 · 其他 · 费用未标明","published_at":null,"tier":"B","score":55.5,"quality_score":58.5,"recommend":false,"scope_limited":false,"labels":[],"tags":["设计/艺术","其他"],"detail_fetched":true,"source_urls":["https://www.52jingsai.com/article-24053-1.html","http://www.china-bicycle.com/"],"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:62199","source":"saikr","source_name":"赛氪","source_id":"62199","title":"“文脉山河”高校大学生地理知识科普大赛——专业赛道","url":"https://www.saikr.com/vse/62199","organizer":"华夏文化促进会文化和科技融合工作委员会","author":"华夏文化促进会文化和科技融合工作委员会","level":"全国性","category":"文化/知识","deadline":"2027-02-28","start_date":"2026-11-16","days_left":88,"fee":0.0,"fee_text":"免费","summary":"华夏文化促进会文化和科技融合工作委员会 · 全国性 · 费用免费","published_at":"2026-11-16T00:00:00+08:00","tier":"B","score":70.0,"quality_score":65.0,"recommend":false,"scope_limited":false,"labels":["地理知识","作品提交","免费报名"],"tags":["地理知识","作品提交","免费报名","文化/知识","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:62189","source":"saikr","source_name":"赛氪","source_id":"62189","title":"2026年第三届大学生高新技术竞赛——算法编程能力大赛","url":"https://www.saikr.com/vse/62189","organizer":"中国国际科技促进会物联网工作委员会","author":"中国国际科技促进会物联网工作委员会","level":"全国性","category":"程序设计/算法","deadline":"2027-03-05","start_date":"2027-03-07","days_left":93,"fee":50.0,"fee_text":"50元","summary":"中国国际科技促进会物联网工作委员会 · 全国性 · 费用50元","published_at":"2026-11-13T15:00:00+08:00","tier":"B","score":63.0,"quality_score":58.0,"recommend":false,"scope_limited":false,"labels":["算法编程","线上开卷","10道题目"],"tags":["算法编程","线上开卷","10道题目","程序设计/算法","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"saikr:62177","source":"saikr","source_name":"赛氪","source_id":"62177","title":"2026年第二届大学生心理应急知识竞赛·国赛","url":"https://www.saikr.com/vse/62177","organizer":"中国科协心理应急志愿服务总队赛氪心理应急工作站、全国大学生心理应急知识竞赛组委会","author":"中国科协心理应急志愿服务总队赛氪心理应急工作站、全国大学生心理应急知识竞赛组委会","level":"全国性","category":"文化/知识","deadline":"2027-03-25","start_date":"2026-11-05","days_left":113,"fee":39.0,"fee_text":"39元","summary":"中国科协心理应急志愿服务总队赛氪心理应急工作站、全国大学生心理应急知识竞赛组委会 · 全国性 · 费用39元","published_at":"2026-11-05T12:00:00+08:00","tier":"B","score":64.0,"quality_score":59.0,"recommend":false,"scope_limited":false,"labels":["心理知识","应急应对"],"tags":["心理知识","应急应对","文化/知识","全国性"],"detail_fetched":true,"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"wocai:24046","source":"wocai","source_name":"我爱竞赛网","source_id":"24046","title":"2027年全国高校商业精英挑战赛物流与供应链竞赛","url":"https://www.52jingsai.com/article-24046-1.html","organizer":"中国国际贸易促进委员会商业行业委员会 中国国际商会商业行业商会","author":"中国国际贸易促进委员会商业行业委员会 中国国际商会商业行业商会","level":"全国性","category":"商业/管理","deadline":"2027-04-12","start_date":null,"days_left":131,"fee":null,"fee_text":"未标明","summary":"中国国际贸易促进委员会商业行业委员会 中国国际商会商业行业商会 · 全国性 · 费用未标明","published_at":null,"tier":"B","score":65.5,"quality_score":60.5,"recommend":false,"scope_limited":false,"labels":[],"tags":["商业/管理","全国性"],"detail_fetched":true,"source_urls":["https://www.52jingsai.com/article-24046-1.html"],"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]},{"id":"wocai:24182","source":"wocai","source_name":"我爱竞赛网","source_id":"24182","title":"【公开赛事】第十五届全国大学生光电设计竞赛","url":"http://gd.moocollege.com/","organizer":"天津大学","author":"天津大学","level":"全国性","category":"设计/艺术","deadline":null,"start_date":null,"days_left":null,"fee":null,"fee_text":"未标明","summary":"天津大学 · 全国性 · 费用未标明","published_at":null,"tier":"B","score":95.0,"quality_score":90.0,"recommend":false,"scope_limited":false,"labels":[],"tags":["设计/艺术","全国性"],"detail_fetched":true,"source_urls":["https://www.52jingsai.com/article-24182-1.html","http://gd.moocollege.com/"],"scope_region":"全国","scope_region_type":"national","scope_school":[],"scope_degree":[],"scope_grade":[],"scope_note":"","scope_confidence":"high","scope_school_type":[],"scope_student_status":[],"scope_enrollment":[],"scope_graduation_year":[]}],"picks":{"recommended":["manual:energy-economics-13","wocai:24183"],"watch":["saikr:62224","wocai:23928","wocai:23523","saikr:59855","saikr:59873","saikr:60031","saikr:58902","saikr:55858","saikr:60437","saikr:62197","saikr:62238","saikr:60455","wocai:24111","wocai:23867","saikr:59815","saikr:58397","saikr:58398","wocai:24053","saikr:62199","saikr:62189","saikr:62177","wocai:24046","wocai:24182"],"water":[],"videos":[],"ai":[]},"source_status":[{"name":"公开通知","ok":true,"count":1,"note":"公开来源"},{"name":"我爱竞赛网","ok":true,"count":8,"note":"公开来源"},{"name":"赛氪","ok":true,"count":16,"note":"公开来源"}],"errors":[],"notice":"这是公开静态快照；推荐为本站按公开信息整理，非官方结论。","push_line":62,"methodology":"S/A/B 为本站优先级，不是官方结论；报名前以官网和学校通知为准。"};
+const AUTHOR = Object.freeze({
+  name: '竞赛雷达维护者', school: '非官方个人项目', year: 2026,
+  mark: 'PUBLIC-2026', notice: '个人项目，非官方；内容来自公开来源，报名以官网为准'
+});
+document.documentElement.dataset.build = AUTHOR.mark;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => new Intl.NumberFormat('zh-CN').format(Number(n) || 0);
+const VIDEO = new Set(['bilibili','douyin','kuaishou','xiaohongshu']);
+const TIER_ORDER = {S:0,A:1,B:2,C:3,X:4};
+const TIER_TEXT = {S:'S · 优先关注',A:'A · 值得关注',B:'B · 可作备选',C:'C · 暂不优先',X:'X · 非赛事内容'};
+
+const TAG_GROUPS = [
+  {id:'identity', name:'身份 / 阶段', tags:[
+    {id:'undergrad', label:'本科', kw:['本科','大一','大二','大三','大四','在读本科']},
+    {id:'freshman', label:'大一', kw:['大一','2026级','26级']},
+    {id:'sophomore', label:'大二', kw:['大二']},
+    {id:'junior', label:'大三', kw:['大三']},
+    {id:'senior', label:'大四', kw:['大四']},
+    {id:'master', label:'硕士', kw:['硕士','研一','研二','研三','研究生']},
+    {id:'phd', label:'博士', kw:['博士','直博','博一']},
+    {id:'team', label:'团队赛', kw:['组队','团队','队友','队长','小组','3人','4人']},
+    {id:'solo', label:'个人赛', kw:['个人赛','单人','一个人']}
+  ]},
+  {id:'field', name:'专业 / 领域', tags:[
+    {id:'energy', label:'能源 / 双碳', kw:['能源','双碳','碳中和','矿业']},
+    {id:'newenergy', label:'新能源 / 光伏', kw:['新能源','光伏','风电','储能','电池']},
+    {id:'electrical', label:'电气 / 电力', kw:['电气','电力','电机']},
+    {id:'computer', label:'计算机 / 软件', kw:['计算机','软件工程','编程','代码','嵌入式']},
+    {id:'ai', label:'人工智能', kw:['人工智能','AI','机器学习','大模型','深度学习']},
+    {id:'math', label:'数学 / 统计', kw:['数学','统计']},
+    {id:'mechanical', label:'机械 / 车辆', kw:['机械','车辆','机电']},
+    {id:'materials', label:'材料', kw:['材料','金相','冶金']},
+    {id:'chemical', label:'化工 / 化学', kw:['化工','化学']},
+    {id:'safety', label:'安全 / 应急', kw:['安全','应急']},
+    {id:'automation', label:'自动化 / 控制', kw:['自动化','控制']},
+    {id:'civil', label:'土木 / 测绘', kw:['土木','结构','测绘','测量']},
+    {id:'environment', label:'环境 / 生态', kw:['环境','生态']},
+    {id:'economics', label:'经管 / 金融', kw:['经济','管理','金融','会计','商科']},
+    {id:'medicine', label:'医学 / 药学', kw:['医学','临床','护理','药学']},
+    {id:'law', label:'法学', kw:['法学','法律']},
+    {id:'foreign', label:'外语', kw:['外语','英语','翻译']},
+    {id:'media', label:'传媒 / 新媒体', kw:['新闻','传播','广告','新媒体']},
+    {id:'design', label:'设计 / 艺术', kw:['设计','视觉','艺术','绘画']}
+  ]},
+  {id:'interest', name:'兴趣赛道', tags:[
+    {id:'mathmodel', label:'数学建模', kw:['数学建模','建模竞赛','美赛','国赛建模','MCM','ICM']},
+    {id:'energyecon', label:'能源经济', kw:['能源经济','能源金融','双碳经济']},
+    {id:'aiapp', label:'AI 应用', kw:['AI','AIGC','智能体','大模型','算法']},
+    {id:'robot', label:'机器人', kw:['机器人','智能车','无人机']},
+    {id:'rescue', label:'应急救援', kw:['应急救援','救援','防灾']},
+    {id:'smartcampus', label:'智慧校园', kw:['智慧校园','校园服务','校园']},
+    {id:'innovation', label:'创新创业', kw:['创新创业','互联网+','挑战杯','创青春','创业计划']},
+    {id:'research', label:'科研 / 论文', kw:['科研','论文','学术','调研报告','文献']},
+    {id:'algorithm', label:'算法编程', kw:['算法','编程','ACM','ICPC','蓝桥杯']},
+    {id:'data', label:'数据分析', kw:['数据分析','大数据','统计建模','数据挖掘']},
+    {id:'electronics', label:'电子设计', kw:['电子设计','电赛','硬件']},
+    {id:'photonics', label:'光电', kw:['光电','光学','激光']},
+    {id:'chemistry', label:'化学实验', kw:['化学实验','实验技能','化工设计']},
+    {id:'metallography', label:'金相', kw:['金相','材料显微']},
+    {id:'surveying', label:'测绘 / GIS', kw:['测绘','GIS','遥感']},
+    {id:'structure', label:'结构设计', kw:['结构设计','力学竞赛','桥梁','建筑']},
+    {id:'business', label:'商业案例', kw:['商业案例','案例分析','市场营销','沙盘']},
+    {id:'english', label:'英语竞赛', kw:['英语竞赛','英语演讲','英语写作','英语阅读','英语']},
+    {id:'translation', label:'翻译', kw:['翻译','笔译','口译']},
+    {id:'writing', label:'写作 / 征文', kw:['写作','征文','文学','诗歌','散文']},
+    {id:'speech', label:'演讲 / 辩论', kw:['演讲','朗诵','辩论','主持']},
+    {id:'welfare', label:'公益 / 志愿', kw:['公益','志愿','支教','乡村振兴']},
+    {id:'video', label:'短视频', kw:['短视频','视频','Vlog','影视','剪辑']},
+    {id:'aigc', label:'AIGC', kw:['AIGC','AI生成','生成式','文生图','文生视频']},
+    {id:'photography', label:'摄影', kw:['摄影','拍照','相机']}
+  ]},
+  {id:'goal', name:'目标 / 用途', tags:[
+    {id:'baoyan', label:'保研', kw:['保研','推免']},
+    {id:'zongce', label:'综测', kw:['综测','综合测评','加分']},
+    {id:'zhubo', label:'直博', kw:['直博','科研深造']},
+    {id:'employment', label:'就业 / 实习', kw:['就业','实习','求职','简历']},
+    {id:'abroad', label:'出国 / 留学', kw:['出国','留学','海外']},
+    {id:'portfolio', label:'作品集', kw:['作品集','项目经历']},
+    {id:'researchtrain', label:'科研训练', kw:['科研训练','进组','实验室']}
+  ]},
+  {id:'pref', name:'偏好 / 约束', tags:[
+    {id:'free', label:'免费优先', kw:['免费','不收费','0元']},
+    {id:'lowfee', label:'低费用', kw:['100元以内','低费用','预算','50元']},
+    {id:'online', label:'线上', kw:['线上','云端','远程']},
+    {id:'offline', label:'线下', kw:['线下','现场','实地']},
+    {id:'short', label:'短周期', kw:['短期','一周','两周','快速']},
+    {id:'long', label:'长周期', kw:['长期','半年','一年','持续']},
+    {id:'paper', label:'论文型', kw:['论文','研究报告','调研']},
+    {id:'works', label:'作品型', kw:['作品','视频','设计稿','原型']},
+    {id:'pitch', label:'路演型', kw:['路演','答辩','展示']},
+    {id:'beginner', label:'新手友好', kw:['新手','零基础','第一次','入门']},
+    {id:'codefree', label:'零代码', kw:['零代码','不写代码','低代码']}
+  ]},
+  {id:'avoid', name:'排除项（选中后会降权）', negative:true, tags:[
+    {id:'no_paycert', label:'证书类', kw:['证书类','买证书','证书申领','证书直出','免考拿证','花钱买']},
+    {id:'no_quiz', label:'纯答题', kw:['纯答题','客观题','在线答题','答题领证','知识竞答']},
+    {id:'no_english', label:'英语词汇/语法', kw:['英语词汇','背单词','语法','四级','六级','英语']},
+    {id:'no_teacher', label:'教师专项', kw:['教师','教学能力','辅导员','金课']},
+    {id:'no_k12', label:'中小学', kw:['中小学','小学','初中','高中','青少年']},
+    {id:'no_talent', label:'才艺选秀', kw:['选秀','才艺','唱歌','舞蹈','模特']},
+    {id:'no_pet', label:'宠物', kw:['宠物','萌宠','猫咪','狗狗']},
+    {id:'no_commercial', label:'商业证书/认证', kw:['商业证书','培训证书','认证中心','人才入库','鉴定中心']}
+  ]}
+];
+const TAG_BY_ID = new Map(TAG_GROUPS.flatMap(g => g.tags.map(t => [t.id, Object.assign({}, t, {group:g})])));
+const NEGATIVE_IDS = new Set(TAG_GROUPS.filter(g => g.negative).flatMap(g => g.tags.map(t => t.id)));
+
+const EVENTS = Array.isArray(DATA.events) ? DATA.events.slice() : [];
+const CONTESTS = EVENTS.filter(e => !VIDEO.has(e.source));
+const BY_ID = new Map(EVENTS.map(e => [e.id, e]));
+const RECS = (DATA.picks && DATA.picks.recommended || []).map(id => BY_ID.get(id)).filter(Boolean);
+const STATS = DATA.stats || {};
+const PUSH = Number(DATA.push_line ?? 62);
+const AUTH = { profile: null };
+
+let tab = 'all';
+let keyword = '';
+let tierFilter = '';
+let limit = 60;
+
+/* ── 日历状态 ──────────────────────────────────────── */
+const PICK_KEY = 'radar-picks';
+let picked = new Set();
+let calMonth = new Date();
+calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1);
+let toastTimer = null;
+let calInView = false;
+
+function todayDate() {
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function deadlineDate(e) {
+  const m = String(e && e.deadline || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+function daysUntil(date) {
+  return Math.round((date.getTime() - todayDate().getTime()) / 86400000);
+}
+function daysPhrase(date) {
+  const n = daysUntil(date);
+  if (n < 0) return `已过 ${-n} 天`;
+  if (n === 0) return '今天截止';
+  return `还剩 ${n} 天`;
+}
+function pickedItems() {
+  return [...picked].map(id => BY_ID.get(id)).filter(Boolean);
+}
+function loadLocalPicks() {
+  try {
+    const a = JSON.parse(localStorage.getItem(PICK_KEY) || '[]');
+    return Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
+  } catch (e) { return []; }
+}
+function saveLocalPicks() {
+  try { localStorage.setItem(PICK_KEY, JSON.stringify([...picked])); } catch (e) {}
+}
+function savePicks() {
+  saveLocalPicks();
+}
+async function loadPicks() {
+  picked = new Set(loadLocalPicks());
+  syncPickControls();
+  renderCalendar();
+}
+function togglePick(id, on) {
+  if (on) picked.add(id); else picked.delete(id);
+  savePicks();
+  syncPickControls();
+  renderCalendar();
+  const e = BY_ID.get(id);
+  if (e) showToast(on ? `已加入日历 · ${e.deadline ? shortDate(e.deadline) : '截止待定'}` : '已移出日历');
+}
+function syncPickControls() {
+  document.querySelectorAll('input[data-pick]').forEach(cb => {
+    const on = picked.has(cb.dataset.pick);
+    cb.checked = on;
+    const label = cb.closest('.pick-label');
+    if (label) {
+      const span = label.querySelector('span');
+      if (span) span.textContent = on ? '已加入' : '加入日历';
+    }
+  });
+  updateFab();
+}
+function updateFab() {
+  const n = pickedItems().length;
+  const fab = $('#calFab');
+  if (!fab) return;
+  fab.classList.toggle('on', n > 0 && !calInView);
+  $('#calFabN').textContent = n;
+}
+function showToast(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2000);
+}
+function icsEscape(value) {
+  return String(value || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+}
+function icsDate(value) {
+  const m = String(value || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return '';
+  return `${m[1]}${m[2]}${m[3]}`;
+}
+function icsNextDay(value) {
+  const m = String(value || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return '';
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + 1));
+  return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
+}
+function icsStamp() {
+  const d = new Date();
+  return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}T${String(d.getUTCHours()).padStart(2, '0')}${String(d.getUTCMinutes()).padStart(2, '0')}${String(d.getUTCSeconds()).padStart(2, '0')}Z`;
+}
+function buildICS() {
+  const rows = pickedItems().filter(e => icsDate(e.deadline));
+  if (!rows.length) return '';
+  const stamp = icsStamp();
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Contest Radar//CN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:竞赛雷达'];
+  for (const e of rows) {
+    const start = icsDate(e.deadline);
+    const end = icsNextDay(e.deadline);
+    lines.push('BEGIN:VEVENT');
+    lines.push(`UID:${String(e.id).replace(/[^A-Za-z0-9_.-]/g, '-')}@contest-radar.local`);
+    lines.push(`DTSTAMP:${stamp}`);
+    lines.push(`DTSTART;VALUE=DATE:${start}`);
+    lines.push(`DTEND;VALUE=DATE:${end}`);
+    lines.push(`SUMMARY:${icsEscape(cleanTitle(e.title))}`);
+    lines.push(`DESCRIPTION:${icsEscape(`${TIER_TEXT[e.tier] || ''} · ${sourceName(e)} · ${e.url || ''}`)}`);
+    if (e.url) lines.push(`URL:${e.url}`);
+    lines.push('END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n') + '\r\n';
+}
+function downloadICS() {
+  const text = buildICS();
+  if (!text) { showToast('没有可导出的截止日；先勾选带截止日的赛事'); return; }
+  const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'contest-radar-deadlines.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('已导出 .ics，可导入手机/电脑日历');
+}
+
+function initCalendar() {
+  $('#calPrev').addEventListener('click', () => {
+    calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1);
+    renderCalendar();
+  });
+  $('#calNext').addEventListener('click', () => {
+    calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1);
+    renderCalendar();
+  });
+  $('#calToday').addEventListener('click', () => {
+    const d = new Date();
+    calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+    renderCalendar();
+  });
+  const ics = $('#calExport');
+  if (ics) ics.addEventListener('click', downloadICS);
+  const profile = document.getElementById('profile');
+  const fab = document.getElementById('calFab');
+  if (profile && fab && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      fab.classList.toggle('near-profile', !!entry.isIntersecting);
+    }, { threshold: 0.08 }).observe(profile);
+  }
+  $('#calClear').addEventListener('click', () => {
+    if (!pickedItems().length) return;
+    picked.clear();
+    savePicks();
+    syncPickControls();
+    renderCalendar();
+    showToast('已清空日历');
+  });
+  $('#calList').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-remove]');
+    if (!b) return;
+    picked.delete(b.dataset.remove);
+    savePicks();
+    syncPickControls();
+    renderCalendar();
+    showToast('已移出日历');
+  });
+  $('#calFab').addEventListener('click', () => {
+    $('#calendar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.addEventListener('change', (ev) => {
+    const cb = ev.target.closest('input[data-pick]');
+    if (!cb) return;
+    togglePick(cb.dataset.pick, cb.checked);
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      calInView = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.2;
+      updateFab();
+    }, { threshold: [0, 0.2, 0.5] }).observe($('#calendar'));
+  }
+  renderCalendar();
+}
+function renderCalendar() {
+  const items = pickedItems();
+  const withDate = items.filter(e => deadlineDate(e));
+  const undated = items.filter(e => !deadlineDate(e));
+  const y = calMonth.getFullYear();
+  const m = calMonth.getMonth();
+  const first = new Date(y, m, 1);
+  const lead = (first.getDay() + 6) % 7;
+  const total = new Date(y, m + 1, 0).getDate();
+  const rows = Math.max(4, Math.ceil((lead + total) / 7));
+  const byDay = new Map();
+  withDate.forEach(e => {
+    const d = deadlineDate(e);
+    if (d.getFullYear() === y && d.getMonth() === m) {
+      const k = d.getDate();
+      if (!byDay.has(k)) byDay.set(k, []);
+      byDay.get(k).push(e);
+    }
+  });
+  const today = todayDate();
+  let html = '';
+  for (let i = 0; i < rows * 7; i++) {
+    const day = i - lead + 1;
+    if (day < 1 || day > total) {
+      html += '<div class="cal-day blank" aria-hidden="true"></div>';
+      continue;
+    }
+    const list = (byDay.get(day) || []).slice().sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+    const isToday = today.getFullYear() === y && today.getMonth() === m && today.getDate() === day;
+    const label = `${m + 1} 月 ${day} 日${list.length ? '，' + list.length + ' 个报名截止' : ''}`;
+    const chips = list.slice(0, 2).map(e => {
+      const t = cleanTitle(e.title);
+      return `<a class="cal-chip k-${esc(e.tier || 'X')}" href="${esc(e.url || '#')}" target="_blank" rel="noopener" title="${esc(t)} · ${esc(daysPhrase(deadlineDate(e)))}"><span class="g">${esc(e.tier || '?')}</span>${esc(t.slice(0, 14))}</a>`;
+    }).join('');
+    const more = list.length > 2 ? `<span class="cal-more">+${list.length - 2}</span>` : '';
+    const dots = list.slice(0, 3).map(e => `<i class="k-${esc(e.tier || 'X')}"></i>`).join('') +
+      (list.length > 3 ? `<em>${list.length}</em>` : '');
+    html += `<div class="cal-day${isToday ? ' today' : ''}" aria-label="${esc(label)}"><span class="cal-num">${day}</span><div class="cal-chips">${chips}${more}</div><div class="cal-dots">${dots}</div></div>`;
+  }
+  $('#calGrid').innerHTML = html;
+  $('#calTitle').textContent = `${y} 年 ${m + 1} 月`;
+  const monthCount = withDate.filter(e => {
+    const d = deadlineDate(e);
+    return d.getFullYear() === y && d.getMonth() === m;
+  }).length;
+  $('#calMonthNote').textContent = monthCount ? `本月 ${monthCount} 个截止` : '本月暂无截止';
+
+  const sorted = withDate.slice().sort((a, b) => deadlineDate(a) - deadlineDate(b) || (Number(b.score) || 0) - (Number(a.score) || 0));
+  const itemHTML = (e) => {
+    const d = deadlineDate(e);
+    const dd = d ? daysUntil(d) : null;
+    return `<li class="cal-item">
+      <span class="cal-date${dd !== null && dd < 0 ? ' past' : ''}">${d ? esc(shortDate(e.deadline)) : '待定'}</span>
+      <span class="cal-item-main"><a class="cal-item-title" href="${esc(e.url || '#')}" target="_blank" rel="noopener">${esc(cleanTitle(e.title))}</a><span class="cal-item-meta">${d && d.getFullYear() !== today.getFullYear() ? d.getFullYear() + ' 年 · ' : ''}${esc(e.tier || '?')} 级 · ${esc(e.fee_text || '费用未标')} · ${d ? esc(daysPhrase(d)) : '截止未标'}</span></span>
+      <button class="cal-remove" type="button" data-remove="${esc(e.id)}" aria-label="从日历移出《${esc(cleanTitle(e.title))}》">×</button>
+    </li>`;
+  };
+  let listHTML = sorted.map(itemHTML).join('');
+  if (undated.length) listHTML += `<li class="cal-group">截止待定</li>` + undated.map(itemHTML).join('');
+  $('#calList').innerHTML = listHTML;
+  $('#calList').hidden = items.length === 0;
+  $('#calEmpty').hidden = items.length > 0;
+  $('#calClear').hidden = items.length === 0;
+  $('#calCount').textContent = items.length;
+  const next = sorted.find(e => daysUntil(deadlineDate(e)) >= 0) || sorted[0];
+  $('#calSideNote').textContent = items.length
+    ? (next ? `最近 ${shortDate(next.deadline)} · ${daysPhrase(deadlineDate(next))}` : '只选了截止待定的赛事')
+    : '勾选后按截止日排序';
+  $('#calHint').textContent = items.length ? `已选 ${items.length} 个 · 截止日已进月历` : '勾选赛事，报名截止会落进月历';
+  $('#calTip').textContent = '勾选只保存在当前浏览器；清缓存、换设备或隐私模式会丢失，不会自动恢复。';
+}
+
+function cn(n) {
+  const d = ['零','一','两','三','四','五','六','七','八','九','十'];
+  return (n >= 0 && n <= 10) ? d[n] : String(n);
+}
+function shortDate(s) {
+  if (!s) return '未标明';
+  const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[2]}-${m[3]}` : String(s);
+}
+function daysText(e) {
+  const d = e.days_left;
+  if (d === null || d === undefined) return '未标明';
+  if (d < 0) return '已截止';
+  if (d === 0) return '今天截止';
+  return `还剩 ${d} 天`;
+}
+function daysClass(e) {
+  const d = e.days_left;
+  if (d === null || d === undefined) return '';
+  if (d <= 7) return 'soon';
+  if (d <= 30) return 'near';
+  return '';
+}
+function orgText(e) {
+  const o = e.organizer || e.author || '';
+  return o ? String(o) : '主办方未标明';
+}
+function flagsOf(e) {
+  return (e.flags || []).filter(f => f && f !== '画像未命中');
+}
+function cleanTitle(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+function sourceName(e) {
+  const names = (e.source_names && e.source_names.length) ? e.source_names : [e.source_name];
+  return names.filter(Boolean).join(' + ') || '来源未标明';
+}
+
+/* ── 我的画像 ──────────────────────────────────────── */
+const PROFILE_KEY = 'radar-profile-v1';
+let profileText = '';
+let profileManual = new Set();
+let profileRemoved = new Set();
+let autoTags = [];
+let profileSelected = new Set();
+let lastAnalysis = { kept: [], dropped: [] };
+let profileCollapsed = false;
+let profileWasActive = false;
+let analyzeTimer = null;
+let profileSaveTimer = null;
+
+function profileActive() { return profileSelected.size > 0; }
+function selectedTagObjects() { return [...profileSelected].map(id => TAG_BY_ID.get(id)).filter(Boolean); }
+function positiveTags() { return selectedTagObjects().filter(t => !NEGATIVE_IDS.has(t.id)); }
+function negativeTags() { return selectedTagObjects().filter(t => NEGATIVE_IDS.has(t.id)); }
+function rebuildSelected() {
+  profileSelected = new Set([...profileManual]);
+  autoTags.forEach(id => { if (!profileRemoved.has(id)) profileSelected.add(id); });
+}
+function findKw(text, kw) {
+  const k = String(kw || '').toLowerCase();
+  if (!k) return -1;
+  if (/^[a-z0-9.+#-]{1,3}$/.test(k)) {
+    const esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = new RegExp('(^|[^a-z0-9])' + esc + '([^a-z0-9]|$)', 'i').exec(text);
+    return m ? m.index + m[1].length : -1;
+  }
+  return text.indexOf(k);
+}
+function isNegatedAt(text, idx) {
+  const marks = ['。', '，', ',', '；', ';', '！', '？', '\n'];
+  let cut = 0;
+  for (const m of marks) cut = Math.max(cut, text.lastIndexOf(m, idx));
+  const before = text.slice(cut, idx);
+  if (/(不|没|无|避免|不要|拒绝|不考虑|不想|不参加|不感兴趣|排斥)/.test(before)) return true;
+  const tailRaw = text.slice(idx, Math.min(text.length, idx + 16));
+  const stop = tailRaw.search(/[。，,；;！？\n]/);
+  const tail = stop >= 0 ? tailRaw.slice(0, stop) : tailRaw;
+  return /(不参加|不想|不感兴趣|不考虑|不要)/.test(tail);
+}
+function snippetAt(text, idx, len) {
+  const a = Math.max(0, idx - 12);
+  const b = Math.min(text.length, idx + len + 12);
+  return (a > 0 ? '…' : '') + text.slice(a, b).replace(/\s+/g, ' ').trim() + (b < text.length ? '…' : '');
+}
+function analyzeProfile(text) {
+  const t = String(text || '').toLowerCase();
+  if (!t.trim()) return { kept: [], dropped: [] };
+  const kept = [];
+  const dropped = [];
+  for (const g of TAG_GROUPS) {
+    for (const tag of g.tags) {
+      let posHit = null;
+      let negHit = null;
+      for (const kw of tag.kw) {
+        const idx = findKw(t, kw);
+        if (idx < 0) continue;
+        if (isNegatedAt(t, idx)) { if (!negHit) negHit = { kw, idx }; }
+        else if (!posHit) posHit = { kw, idx };
+        if (posHit && negHit) break;
+      }
+      const hit = posHit || negHit;
+      if (!hit) continue;
+      const evidence = snippetAt(String(text || ''), hit.idx, hit.kw.length);
+      if (g.negative) {
+        if (negHit) kept.push({ id: tag.id, tag, evidence, reason: '识别为排除条件' });
+        else dropped.push({ id: tag.id, tag, evidence, reason: '提到了，但没有表示要排除' });
+      } else if (posHit) {
+        kept.push({ id: tag.id, tag, evidence, reason: '来自你的描述' });
+      } else {
+        dropped.push({ id: tag.id, tag, evidence, reason: '描述里表示不参加/不感兴趣' });
+      }
+    }
+  }
+  const uniq = (arr) => [...new Map(arr.map(x => [x.id, x])).values()];
+  let keptU = uniq(kept);
+  const droppedU = uniq(dropped);
+  const cover = { math: ['mathmodel','algorithm','data'], economics: ['energyecon','business'], ai: ['aiapp','aigc'], foreign: ['english','translation'], computer: ['algorithm','data'] };
+  const keptIds = new Set(keptU.map(x => x.id));
+  for (const [broad, specs] of Object.entries(cover)) {
+    if (!keptIds.has(broad)) continue;
+    const spec = specs.find(id => keptIds.has(id));
+    if (!spec) continue;
+    const broadTag = TAG_BY_ID.get(broad);
+    const specTag = TAG_BY_ID.get(spec);
+    keptU = keptU.filter(x => x.id !== broad);
+    keptIds.delete(broad);
+    if (!droppedU.some(x => x.id === broad)) {
+      droppedU.push({ id: broad, tag: broadTag, evidence: '', reason: `已被更具体的「${specTag.label}」覆盖` });
+    }
+  }
+  return { kept: keptU, dropped: uniq(droppedU) };
+}
+function tagLabel(t) { return NEGATIVE_IDS.has(t.id) ? `避开${t.label}` : t.label; }
+function profileSummary() {
+  const labels = selectedTagObjects().map(t => tagLabel(t));
+  if (labels.length) return labels.slice(0, 5).join(' · ') + (labels.length > 5 ? ` 等 ${labels.length} 个` : '');
+  const txt = profileText.trim();
+  if (txt) return txt.slice(0, 54) + (txt.length > 54 ? '…' : '');
+  return '本地模式 · 未设置画像';
+}
+function saveProfileNow() {
+  const el = $('#profileSave');
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({
+      text: profileText,
+      manual: [...profileManual],
+      removed: [...profileRemoved],
+      updatedAt: new Date().toISOString()
+    }));
+    if (el) el.textContent = '已保存到本浏览器';
+  } catch (e) {
+    if (el) el.textContent = '保存失败：浏览器存储不可用';
+  }
+}
+function saveProfileSoon() {
+  const el = $('#profileSave');
+  if (el) el.textContent = '保存中…';
+  clearTimeout(profileSaveTimer);
+  profileSaveTimer = setTimeout(saveProfileNow, 350);
+}
+function loadProfileState() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+    if (p) {
+      profileText = String(p.text || '');
+      profileManual = new Set((p.manual || []).filter(x => TAG_BY_ID.has(x)));
+      profileRemoved = new Set((p.removed || []).filter(x => TAG_BY_ID.has(x)));
+    }
+  } catch (e) {}
+  lastAnalysis = analyzeProfile(profileText);
+  autoTags = lastAnalysis.kept.map(x => x.id);
+  rebuildSelected();
+  profileCollapsed = profileSelected.size > 0;
+}
+
+function renderProfileTags() {
+  const box = $('#profileTagGroups');
+  if (!box) return;
+  box.innerHTML = TAG_GROUPS.map(g => `<div class="tag-group"><h4>${esc(g.name)}</h4><div class="tags">${g.tags.map(t => {
+    const on = profileSelected.has(t.id);
+    const auto = autoTags.includes(t.id) && !profileRemoved.has(t.id);
+    return `<button class="tag ${on ? 'on' : ''} ${g.negative ? 'neg' : ''}" type="button" data-tag="${t.id}" aria-pressed="${on}"${auto ? ' title="系统识别"' : ''}>${esc(t.label)}</button>`;
+  }).join('')}</div></div>`).join('');
+  const count = $('#profileTagCount');
+  if (count) count.textContent = `${profileSelected.size} 个已选`;
+}
+function renderProfileFeedback(res) {
+  const fb = $('#profileFeedback');
+  if (!fb) return;
+  if (!profileText.trim()) {
+    fb.innerHTML = '<p class="profile-empty">写一段自述后，系统会自动给出标签建议，并列出哪些保留、哪些不保留。也可以直接在右侧选标签。</p>';
+    return;
+  }
+  const kept = (res && res.kept) || [];
+  const dropped = (res && res.dropped) || [];
+  const item = (x, ok) => `<div class="fb-item"><span class="t">${ok ? '✓' : '×'} ${esc(x.tag.label)}${ok && !profileSelected.has(x.id) ? '（已手动取消）' : ''}</span><span class="r">${esc(x.reason)}${x.evidence ? ' · ' + esc(x.evidence) : ''}</span></div>`;
+  fb.innerHTML = `<div class="fb-head">系统识别：<b>保留 ${kept.length} 个</b> · <b>未保留 ${dropped.length} 个</b> · <b>已选 ${profileSelected.size} 个</b><span class="auto">${kept.length ? '保留的会自动加入；点标签可取消，取消后不会被重新加回。' : '没有自动选中标签；可以直接在右侧选。'}</span></div>
+    ${kept.length ? `<div class="fb-group"><p class="fb-title">保留</p>${kept.map(x => item(x, true)).join('')}</div>` : ''}
+    ${dropped.length ? `<div class="fb-group"><p class="fb-title">未保留</p>${dropped.map(x => item(x, false)).join('')}</div>` : '<p class="fb-empty">没有发现需要丢弃的候选标签；你的描述比较明确。</p>'}`;
+}
+function renderWho() {
+  const t = $('#whoText');
+  const n = $('#whoNote');
+  const p = AUTH.profile;
+  const bits = p ? [p.school, p.major, p.degree && p.grade ? `${p.degree} · ${p.grade}` : ''].filter(Boolean) : [];
+  const tags = profileSelected.size ? ` · ${profileSelected.size} 个标签` : '';
+  if (t) t.textContent = bits.length ? `本地 · ${bits.join(' · ')}${tags}` : `本地模式 · ${profileSelected.size ? profileSelected.size + ' 个标签' : '未设置资格信息'}`;
+  if (n) n.innerHTML = '<a href="#profile">修改本地画像</a>';
+}
+function renderProfileSummary() {
+  const box = $('#profileSummary');
+  if (!box) return;
+  const tags = selectedTagObjects();
+  box.innerHTML = `${tags.length ? `<div class="sum-tags">${tags.map(t => `<span class="sum-tag${NEGATIVE_IDS.has(t.id) ? ' neg' : ''}">${esc(tagLabel(t))}</span>`).join('')}</div>` : ''}<p>${esc(profileText.trim() || '没有填写自述，只选了标签。')}</p>`;
+}
+function renderProfileMeta() {
+  renderWho();
+  const meta = $('#profileMetaBar');
+  const fold = $('#profileFold');
+  const body = $('#profileBody');
+  const p = AUTH.profile;
+  const hasElig = !!(p && LOCAL_ELIG_FIELDS.some(k => String(p[k] || '').trim()));
+  if (meta) meta.hidden = !hasElig;
+  if (hasElig) {
+    const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    set('pmSchool', p.school || '未填学校');
+    set('pmPlace', [p.province, p.city].filter(Boolean).join(' · ') || '未填地区');
+    set('pmMajor', p.major || '未填专业');
+    set('pmType', [p.school_type, p.student_status, p.discipline].filter(Boolean).join(' · '));
+    set('pmDegree', [p.degree, p.grade, p.graduation_year].filter(Boolean).join(' · ') || '未填学历');
+    set('pmElig', '只存本浏览器');
+  }
+  const has = profileSelected.size > 0 || profileText.trim().length > 0;
+  if (fold && body) {
+    if (has && profileCollapsed) {
+      fold.hidden = false;
+      body.hidden = true;
+      renderProfileSummary();
+    } else {
+      fold.hidden = true;
+      body.hidden = false;
+    }
+  }
+  const col = $('#profileCollapse');
+  if (col) col.hidden = !has;
+  const hint = $('#profileHint');
+  if (hint) hint.textContent = '本地画像 · 只存本浏览器，清缓存或换设备可能丢失';
+}
+
+function runProfileAnalysis() {
+  lastAnalysis = analyzeProfile(profileText);
+  autoTags = lastAnalysis.kept.map(x => x.id);
+  rebuildSelected();
+  renderProfileTags();
+  renderProfileFeedback(lastAnalysis);
+  saveProfileSoon();
+  renderProfileMeta();
+  refreshPersonalization();
+}
+function toggleTag(id) {
+  if (!TAG_BY_ID.has(id)) return;
+  const on = profileSelected.has(id);
+  if (on) {
+    profileManual.delete(id);
+    if (autoTags.includes(id)) profileRemoved.add(id);
+  } else {
+    profileManual.add(id);
+    profileRemoved.delete(id);
+  }
+  rebuildSelected();
+  renderProfileTags();
+  renderProfileFeedback(lastAnalysis);
+  saveProfileSoon();
+  renderProfileMeta();
+  refreshPersonalization();
+}
+/* ── 本地资格信息（选填，只存本浏览器） ───────────── */
+const LOCAL_ELIG_KEY = 'radar-local-eligibility-v1';
+const LOCAL_PROVINCES = ['北京','天津','河北','山西','内蒙古','辽宁','吉林','黑龙江','上海','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','重庆','四川','贵州','云南','西藏','陕西','甘肃','青海','宁夏','新疆','香港','澳门','台湾'];
+const LOCAL_SCHOOL_TYPES = ['985','211','双一流','普通本科','职业本科','高职高专','中外合作办学','其他'];
+const LOCAL_DISCIPLINES = ['哲学','经济学','法学','教育学','文学','历史学','理学','工学','农学','医学','军事学','管理学','艺术学','交叉学科','其他'];
+const LOCAL_DEGREES = ['专科','本科','硕士','博士'];
+const LOCAL_GRADES = {'专科':['大一','大二','大三'],'本科':['大一','大二','大三','大四'],'硕士':['研一','研二','研三'],'博士':['博一','博二','博三','博四','博五']};
+const LOCAL_STATUS = ['在校生（未毕业）','应届毕业生','已毕业','其他'];
+const LOCAL_ENROLLMENT = ['全日制','非全日制','不清楚'];
+const LOCAL_GRAD_YEARS = ['2026','2027','2028','2029','2030','2031','2032','2033','2034','2035'];
+const LOCAL_ELIG_FIELDS = ['school','school_type','province','city','major','discipline','degree','grade','student_status','enrollment','graduation_year'];
+function readLocalEligibility() {
+  try {
+    const p = JSON.parse(localStorage.getItem(LOCAL_ELIG_KEY) || 'null');
+    return p && typeof p === 'object' ? p : {};
+  } catch (e) { return {}; }
+}
+function syncLocalEligibilityProfile() {
+  const e = readLocalEligibility();
+  const has = LOCAL_ELIG_FIELDS.some(k => String(e[k] || '').trim());
+  AUTH.profile = has ? e : null;
+  return e;
+}
+function fillOptions(id, values, placeholder) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = (placeholder ? '<option value="">请选择</option>' : '') + values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+}
+function updateLocalGrades(keep) {
+  const d = $('#leDegree')?.value || '';
+  const grades = LOCAL_GRADES[d] || [];
+  const cur = keep ?? ($('#leGrade')?.value || '');
+  fillOptions('leGrade', grades, true);
+  const el = $('#leGrade');
+  if (el) el.value = grades.includes(cur) ? cur : '';
+}
+function fillLocalEligibilityForm(e) {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+  set('leSchool', e.school);
+  set('leSchoolType', e.school_type);
+  set('leProvince', e.province);
+  set('leCity', e.city);
+  set('leMajor', e.major);
+  set('leDiscipline', e.discipline);
+  set('leDegree', e.degree);
+  updateLocalGrades(e.grade);
+  set('leGrade', e.grade);
+  set('leStatus', e.student_status);
+  set('leEnrollment', e.enrollment);
+  set('leGradYear', e.graduation_year);
+}
+function saveLocalEligibility() {
+  const payload = {
+    school: ($('#leSchool')?.value || '').trim(),
+    school_type: $('#leSchoolType')?.value || '',
+    province: $('#leProvince')?.value || '',
+    city: ($('#leCity')?.value || '').trim(),
+    major: ($('#leMajor')?.value || '').trim(),
+    discipline: $('#leDiscipline')?.value || '',
+    degree: $('#leDegree')?.value || '',
+    grade: $('#leGrade')?.value || '',
+    student_status: $('#leStatus')?.value || '',
+    enrollment: $('#leEnrollment')?.value || '',
+    graduation_year: $('#leGradYear')?.value || ''
+  };
+  try {
+    localStorage.setItem(LOCAL_ELIG_KEY, JSON.stringify(payload));
+  } catch (e) {
+    const msg = $('#leMsg'); if (msg) msg.textContent = '保存失败：浏览器存储不可用';
+    return;
+  }
+  syncLocalEligibilityProfile();
+  renderProfileMeta();
+  refreshPersonalization();
+  const msg = $('#leMsg'); if (msg) msg.textContent = '已保存；只存本浏览器';
+  showToast('本地资格已保存');
+}
+function initLocalEligibilityUI() {
+  fillOptions('leSchoolType', LOCAL_SCHOOL_TYPES, true);
+  fillOptions('leProvince', LOCAL_PROVINCES, true);
+  fillOptions('leDiscipline', LOCAL_DISCIPLINES, true);
+  fillOptions('leDegree', LOCAL_DEGREES, true);
+  fillOptions('leStatus', LOCAL_STATUS, true);
+  fillOptions('leEnrollment', LOCAL_ENROLLMENT, true);
+  fillOptions('leGradYear', LOCAL_GRAD_YEARS, true);
+  updateLocalGrades('');
+  fillLocalEligibilityForm(readLocalEligibility());
+  syncLocalEligibilityProfile();
+  const d = $('#leDegree');
+  if (d) d.addEventListener('change', () => updateLocalGrades(''));
+  const save = $('#leSave');
+  if (save) save.addEventListener('click', saveLocalEligibility);
+  const pm = $('#pmEdit');
+  if (pm) pm.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    profileCollapsed = false;
+    renderProfileMeta();
+    document.getElementById('profile')?.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+}
+
+function initProfileUI() {
+  const ta = $('#profileText');
+  if (ta) ta.value = profileText;
+  renderProfileTags();
+  renderProfileFeedback(lastAnalysis);
+  renderProfileMeta();
+  if (profileSelected.size > 0 || profileText.trim()) { const st = $('#profileSave'); if (st) st.textContent = '已保存到本浏览器'; }
+  if (ta) {
+    ta.addEventListener('input', () => {
+      profileText = ta.value;
+      const st = $('#profileSave');
+      if (st) st.textContent = '正在输入…';
+      clearTimeout(analyzeTimer);
+      analyzeTimer = setTimeout(runProfileAnalysis, 550);
+      saveProfileSoon();
+    });
+  }
+  const an = $('#profileAnalyze');
+  if (an) an.addEventListener('click', () => { clearTimeout(analyzeTimer); runProfileAnalysis(); });
+  const cl = $('#profileClear');
+  if (cl) cl.addEventListener('click', () => {
+    if (!confirm('清空画像？文本和已选标签都会清掉，赛事数据不受影响。')) return;
+    profileText = '';
+    profileManual.clear();
+    profileRemoved.clear();
+    autoTags = [];
+    profileSelected.clear();
+    lastAnalysis = { kept: [], dropped: [] };
+    if (ta) ta.value = '';
+    profileCollapsed = false;
+    renderProfileTags();
+    renderProfileFeedback(lastAnalysis);
+    saveProfileNow();
+    renderProfileMeta();
+    refreshPersonalization();
+    showToast('画像已清空');
+  });
+  const ed = $('#profileEdit');
+  if (ed) ed.addEventListener('click', () => { profileCollapsed = false; renderProfileMeta(); });
+  const co = $('#profileCollapse');
+  if (co) co.addEventListener('click', () => {
+    if (profileSelected.size > 0 || profileText.trim()) { profileCollapsed = true; renderProfileMeta(); }
+  });
+  const gr = $('#profileTagGroups');
+  if (gr) gr.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-tag]');
+    if (b) toggleTag(b.dataset.tag);
+  });
+}
+
+/* ── 账号 / 设置 / 引导 ────────────────────────────── */
+const LOCAL_SETTINGS_KEY = 'radar-settings-v1';
+const BACKGROUNDS = ['paper', 'dawn', 'grid', 'forest', 'rose'];
+function loadLocalSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LOCAL_SETTINGS_KEY) || 'null');
+    return s && typeof s === 'object' ? s : {};
+  } catch (e) { return {}; }
+}
+function saveLocalSettings(s) {
+  try { localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(s)); } catch (e) {}
+}
+function currentSettings() {
+  return Object.assign({ background: 'paper', density: 'comfortable', reduce_motion: false }, loadLocalSettings());
+}
+function applySettings(s, initial) {
+  const v = Object.assign({ background: 'paper', density: 'comfortable', reduce_motion: false }, s || {});
+  const bg = BACKGROUNDS.includes(v.background) ? v.background : 'paper';
+  const root = document.documentElement;
+  root.dataset.bg = bg;
+  root.dataset.density = v.density === 'compact' ? 'compact' : 'comfortable';
+  root.dataset.motion = v.reduce_motion ? 'reduce' : 'normal';
+  document.querySelectorAll('#bgGrid .bg-opt').forEach(b => {
+    const on = b.dataset.bg === bg;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const dt = $('#densityToggle'); if (dt) dt.checked = v.density === 'compact';
+  const mt = $('#motionToggle'); if (mt) mt.checked = !!v.reduce_motion;
+  const note = $('#settingsNote');
+  if (note) note.textContent = '所有设置只存本浏览器；清除缓存、换设备或隐私模式会恢复默认。';
+}
+function saveSettings(patch) {
+  const s = Object.assign(currentSettings(), patch);
+  applySettings(s);
+  saveLocalSettings(s);
+}
+
+function renderSettingsAccount() {
+  const box = $('#settingsAccount');
+  if (!box) return;
+  box.innerHTML = '<span>本地模式</span><span>画像 / 日历 / 背景只存本浏览器</span><button type="button" id="clearLocal">清空本地数据</button>';
+  const b = $('#clearLocal');
+  if (b) b.addEventListener('click', () => {
+    if (!confirm('将清除本浏览器保存的画像、资格信息、日历勾选和背景设置，且无法恢复。继续？')) return;
+    [PROFILE_KEY, PICK_KEY, LOCAL_ELIG_KEY, LOCAL_SETTINGS_KEY].forEach(k => {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
+    location.reload();
+  });
+}
+
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.hidden = false;
+  m.setAttribute('tabindex', '-1');
+  m.focus();
+}
+function closeModal(id) {
+  const map = { guide: 'guideModal', settings: 'settingsModal' };
+  const m = document.getElementById(map[id] || id);
+  if (m) m.hidden = true;
+}
+function openSettings() {
+  applySettings(currentSettings());
+  renderSettingsAccount();
+  openModal('settingsModal');
+}
+function renderAccount() {
+  const slot = $('#accountSlot');
+  if (!slot) return;
+  slot.innerHTML = '<span class="local-mode">本地模式</span><button type="button" id="acctSettings">设置</button>';
+  const s = $('#acctSettings');
+  if (s) s.addEventListener('click', openSettings);
+}
+function initLocalMode() {
+  syncLocalEligibilityProfile();
+  renderAccount();
+  renderProfileMeta();
+  applySettings(loadLocalSettings(), true);
+  refreshPersonalization();
+}
+
+function readStoredJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+function buildLocalBackup() {
+  return {
+    app: 'contest-radar',
+    schema: 1,
+    exported_at: new Date().toISOString(),
+    profile: readStoredJSON(PROFILE_KEY, null),
+    eligibility: readStoredJSON(LOCAL_ELIG_KEY, {}),
+    picks: readStoredJSON(PICK_KEY, []),
+    settings: readStoredJSON(LOCAL_SETTINGS_KEY, {}),
+    theme: (() => { try { return localStorage.getItem('radar-theme-v2') || 'ink'; } catch (e) { return 'ink'; } })()
+  };
+}
+function downloadLocalBackup() {
+  const data = JSON.stringify(buildLocalBackup(), null, 2);
+  const blob = new Blob([data], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  a.href = url;
+  a.download = `contest-radar-backup-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const msg = $('#dataMsg');
+  if (msg) msg.textContent = '已导出 JSON；换设备/清缓存前请保存好。';
+}
+function sanitizeBackup(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('不是有效的备份文件');
+  const out = {};
+  if (raw.profile && typeof raw.profile === 'object') {
+    out[PROFILE_KEY] = JSON.stringify({
+      text: String(raw.profile.text || '').slice(0, 4000),
+      manual: Array.isArray(raw.profile.manual) ? raw.profile.manual.filter(x => typeof x === 'string' && TAG_BY_ID.has(x)).slice(0, 80) : [],
+      removed: Array.isArray(raw.profile.removed) ? raw.profile.removed.filter(x => typeof x === 'string' && TAG_BY_ID.has(x)).slice(0, 80) : []
+    });
+  }
+  if (raw.eligibility && typeof raw.eligibility === 'object') {
+    const elig = {};
+    for (const k of LOCAL_ELIG_FIELDS) {
+      if (typeof raw.eligibility[k] === 'string') elig[k] = raw.eligibility[k].slice(0, 120);
+    }
+    out[LOCAL_ELIG_KEY] = JSON.stringify(elig);
+  }
+  if (Array.isArray(raw.picks)) {
+    out[PICK_KEY] = JSON.stringify(raw.picks.filter(x => typeof x === 'string').slice(0, 500));
+  }
+  if (raw.settings && typeof raw.settings === 'object') {
+    const s = {};
+    if (BACKGROUNDS.includes(raw.settings.background)) s.background = raw.settings.background;
+    if (raw.settings.density === 'compact' || raw.settings.density === 'comfortable') s.density = raw.settings.density;
+    if (typeof raw.settings.reduce_motion === 'boolean') s.reduce_motion = raw.settings.reduce_motion;
+    out[LOCAL_SETTINGS_KEY] = JSON.stringify(s);
+  }
+  if (raw.theme === 'ink' || raw.theme === 'paper') out['radar-theme-v2'] = raw.theme;
+  if (!Object.keys(out).length) throw new Error('备份里没有可识别的本地数据');
+  return out;
+}
+function importLocalBackup(file) {
+  const msg = $('#dataMsg');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const out = sanitizeBackup(JSON.parse(String(reader.result || '{}')));
+      if (!confirm('导入会覆盖当前本地画像、资格、日历和背景设置。继续？')) return;
+      for (const [k, v] of Object.entries(out)) localStorage.setItem(k, v);
+      if (msg) msg.textContent = '已导入；正在刷新…';
+      setTimeout(() => location.reload(), 600);
+    } catch (e) {
+      if (msg) msg.textContent = '导入失败：' + (e.message || '文件格式不正确');
+    }
+  };
+  reader.onerror = () => { if (msg) msg.textContent = '读取文件失败'; };
+  reader.readAsText(file);
+}
+function initLocalDataUI() {
+  const ex = $('#exportData');
+  if (ex) ex.addEventListener('click', downloadLocalBackup);
+  const im = $('#importData');
+  const file = $('#importFile');
+  if (im && file) {
+    im.addEventListener('click', () => file.click());
+    file.addEventListener('change', () => {
+      if (file.files && file.files[0]) importLocalBackup(file.files[0]);
+      file.value = '';
+    });
+  }
+}
+
+function initSettings() {
+  applySettings(loadLocalSettings(), true);
+  const grid = $('#bgGrid');
+  if (grid) grid.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-bg]');
+    if (b) saveSettings({ background: b.dataset.bg });
+  });
+  const dt = $('#densityToggle');
+  if (dt) dt.addEventListener('change', () => saveSettings({ density: dt.checked ? 'compact' : 'comfortable' }));
+  const mt = $('#motionToggle');
+  if (mt) mt.addEventListener('change', () => saveSettings({ reduce_motion: mt.checked }));
+
+}
+function initModals() {
+  const gl = $('#guideLink');
+  if (gl) gl.addEventListener('click', (ev) => { ev.preventDefault(); openModal('guideModal'); });
+  document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => closeModal(el.dataset.close)));
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') {
+      ['guideModal', 'settingsModal'].forEach(id => { const m = document.getElementById(id); if (m && !m.hidden) closeModal(id); });
+    }
+  });
+  try {
+    if (new URLSearchParams(location.search).get('guide') === '1') openModal('guideModal');
+  } catch (e) {}
+}
+
+/* ── 资格判断（地域 / 学校 / 学历 / 年级） ─────────── */
+const MACRO_REGIONS = {
+  '长三角': ['上海','江苏','浙江','安徽'],
+  '京津冀': ['北京','天津','河北'],
+  '粤港澳': ['广东','香港','澳门'],
+  '东北三省': ['辽宁','吉林','黑龙江'],
+  '淮海经济区': ['江苏','山东','河南','安徽']
+};
+function eligibility(e) {
+  const p = AUTH.profile;
+  const note = String(e.scope_note || '').trim();
+  if (!p) return { status: 'guest', reason: note };
+  const reasons = [];
+  const rtype = e.scope_region_type || 'national';
+  const region = e.scope_region || '全国';
+  if (rtype === 'province') {
+    if (p.province && p.province !== region) reasons.push('限' + region + '高校');
+    else if (!p.province) reasons.push('未填学校所在省，需确认');
+  } else if (rtype === 'macro') {
+    const allowed = MACRO_REGIONS[region] || [];
+    if (p.province && !allowed.includes(p.province)) reasons.push('限' + region + '高校');
+  } else if (rtype === 'city') {
+    if (p.city && p.city !== region) reasons.push('限' + region + '本地高校');
+  }
+  const schools = e.scope_school || [];
+  if (schools.length) {
+    if (schools.includes('本校')) {
+      return { status: 'check', reason: '限本校，需确认' };
+    }
+    const school = String(p.school || '');
+    const hit = schools.some(s => school && (school === s || school.includes(s) || s.includes(school)));
+    if (!hit) reasons.push('仅限' + schools.slice(0, 2).join('、'));
+  }
+  const schoolTypes = e.scope_school_type || [];
+  if (schoolTypes.length) {
+    if (!p.school_type) return { status: 'check', reason: '赛事限学校类型，需确认' };
+    const typeHit = schoolTypes.some(t => t === p.school_type ||
+      (['985', '211'].includes(p.school_type) && t === '双一流') ||
+      (p.school_type === '985' && t === '211'));
+    if (!typeHit) reasons.push('限' + schoolTypes.join('/'));
+  }
+  const majors = e.scope_major || [];
+  if (majors.length) {
+    const hay = [p.major, p.discipline].filter(Boolean).join(' ');
+    if (!hay) return { status: 'check', reason: '赛事限专业，需确认' };
+    if (!majors.some(m => hay.includes(m))) reasons.push('限' + majors.slice(0, 2).join('/') + '相关专业');
+  }
+  const statuses = e.scope_student_status || [];
+  if (statuses.length) {
+    if (!p.student_status) return { status: 'check', reason: '赛事限学籍状态，需确认' };
+    if (!statuses.includes(p.student_status)) reasons.push('限' + statuses.join('/'));
+  }
+  const enrollments = e.scope_enrollment || [];
+  if (enrollments.length) {
+    if (!p.enrollment || p.enrollment === '不清楚') return { status: 'check', reason: '赛事限培养方式，需确认' };
+    if (!enrollments.includes(p.enrollment)) reasons.push('限' + enrollments.join('/'));
+  }
+  const gradYears = (e.scope_graduation_year || []).map(String);
+  if (gradYears.length) {
+    if (!p.graduation_year) return { status: 'check', reason: '赛事限毕业年份，需确认' };
+    if (!gradYears.includes(String(p.graduation_year))) reasons.push('限' + gradYears.join('/') + '届');
+  }
+
+  const degrees = e.scope_degree || [];
+  if (degrees.length && p.degree && !degrees.includes(p.degree)) reasons.push('限' + degrees.join('/'));
+  const grades = e.scope_grade || [];
+  if (grades.length && p.grade && !grades.includes(p.grade)) reasons.push('限' + grades.join('/'));
+  if (reasons.length) return { status: 'no', reason: reasons.join('；') };
+  if (e.scope_confidence === 'medium' || (e.scope_limited && !schools.length && rtype === 'national')) {
+    return { status: 'check', reason: note || '限特定对象，需确认' };
+  }
+  return { status: 'ok', reason: '' };
+}
+function eligibilityBadge(e) {
+  const el = eligibility(e);
+  if (AUTH.profile) {
+    if (el.status === 'no') return `<span class="elig-badge no">需核实：${esc(el.reason)}</span>`;
+    if (el.status === 'check') return `<span class="elig-badge check">${esc(el.reason || '需确认资格')}</span>`;
+    return '';
+  }
+  return e.scope_note ? `<span class="elig-badge scope">${esc(e.scope_note)}</span>` : '';
+}
+
+/* ── 客户端匹配（按画像） ───────────────────────────── */
+const _eventTextCache = new Map();
+function eventText(e) {
+  if (_eventTextCache.has(e.id)) return _eventTextCache.get(e.id);
+  const t = [e.title, e.organizer, e.category, e.level, (e.tags || []).join(' '), e.summary]
+    .filter(Boolean).join(' ').toLowerCase();
+  _eventTextCache.set(e.id, t);
+  return t;
+}
+function tagHitScore(e, tag) {
+  const title = String(e.title || '').toLowerCase();
+  const meta = [e.organizer, e.category, e.level, (e.tags || []).join(' ')].filter(Boolean).join(' ').toLowerCase();
+  const sum = String(e.summary || '').toLowerCase();
+  let best = 0;
+  for (const kw of tag.kw) {
+    if (findKw(title, kw) >= 0) return 3;
+    if (findKw(meta, kw) >= 0) best = Math.max(best, 2);
+    else if (findKw(sum, kw) >= 0) best = Math.max(best, 1);
+  }
+  return best;
+}
+function eventMatch(e) {
+  const pos = positiveTags();
+  const neg = negativeTags();
+  const text = eventText(e);
+  let raw = 0;
+  const hits = [];
+  const avoid = [];
+  for (const t of pos) {
+    const s = tagHitScore(e, t);
+    if (s) { raw += s; hits.push(t.label); }
+  }
+  for (const t of neg) {
+    if (t.kw.some(kw => findKw(text, kw) >= 0)) { raw -= 7; avoid.push(t.label); }
+  }
+  const tb = ({S:4,A:3,B:1,C:-1,X:-4})[e.tier] || 0;
+  raw += tb;
+  return { score: Math.max(0, Math.min(100, Math.round(35 + raw * 3))), hits, avoid };
+}
+function displayScore(e) {
+  if (profileActive()) return eventMatch(e).score;
+  const q = e.quality_score;
+  if (q !== null && q !== undefined) return Math.round(q);
+  return e.score === null || e.score === undefined ? '-' : e.score;
+}
+function scoreLabel() { return profileActive() ? '我的匹配' : '本站分'; }
+function actionPicks() {
+  const open = (e) => !(e.days_left !== null && e.days_left !== undefined && e.days_left < 0);
+  const eligible = (e) => !AUTH.profile || eligibility(e).status !== 'no';
+  if (!profileActive()) {
+    const base = RECS.filter(eligible).slice(0, 2);
+    if (base.length) return base;
+    return CONTESTS
+      .filter(e => ['S','A','B'].includes(e.tier) && open(e) && eligible(e))
+      .sort((a, b) => (Number(b.quality_score) || 0) - (Number(a.quality_score) || 0))
+      .slice(0, 2);
+  }
+  return CONTESTS
+    .filter(e => e.tier !== 'X' && ['S','A','B'].includes(e.tier) && open(e) && eligible(e))
+    .map(e => ({ e, m: eventMatch(e).score }))
+    .sort((a, b) => b.m - a.m || (TIER_ORDER[a.e.tier] - TIER_ORDER[b.e.tier]) || ((a.e.days_left ?? 999) - (b.e.days_left ?? 999)))
+    .slice(0, 2)
+    .map(x => x.e);
+}
+function watchRows() {
+  const ids = new Set(actionPicks().map(e => e.id));
+  return CONTESTS.filter(e => e.tier === 'B' && !e.recommend && !ids.has(e.id) &&
+    (!profileActive() || eventMatch(e).score >= 40) &&
+    (!AUTH.profile || eligibility(e).status !== 'no'));
+}
+function whyText(e, info) {
+  const bits = [];
+  if (info && info.hits.length) bits.push(`画像命中 ${info.hits.slice(0, 3).join('、')}`);
+  if (info && info.avoid.length) bits.push(`避开 ${info.avoid.slice(0, 2).join('、')}`);
+  if (e.is_whitelist) bits.push('在赛事公开来源内');
+  if (e.fee_text === '免费') bits.push('免费');
+  else if (e.fee_text && e.fee_text !== '未标明') bits.push(e.fee_text);
+  if (!e.deadline) bits.push('截止日未标明');
+  if (e.tier === 'B') bits.push('适合练手，报名前需核实');
+  return bits.length ? bits.join('；') + '。' : '点开原文核对主办、费用与截止。';
+}
+function refreshPersonalization() {
+  renderWho();
+  renderLead();
+  renderActions();
+  if (profileActive() && !profileWasActive && tab === 'all') tab = 'fit';
+  if (!profileActive() && tab === 'fit') tab = 'all';
+  profileWasActive = profileActive();
+  renderTabs();
+  renderTierFilter();
+  renderList();
+  renderDeadlineRail();
+  syncPickControls();
+}
+
+/* ── 报头 ──────────────────────────────────────────── */
+function initMasthead() {
+  const parts = String(DATA.date || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?/);
+  if (parts) {
+    const [, y, m, d, hm] = parts;
+    const dt = new Date(Number(y), Number(m) - 1, Number(d));
+    const week = ['周日','周一','周二','周三','周四','周五','周六'][dt.getDay()] || '';
+    $('#issueDate').textContent = `${y}.${m}.${d}`;
+    $('#issueMeta').textContent = `${week} · ${hm || '--:--'} 采集`;
+  } else {
+    $('#issueDate').textContent = String(DATA.date || '');
+    $('#issueMeta').textContent = '采集时间未知';
+  }
+}
+
+/* ── 头条 ──────────────────────────────────────────── */
+function renderLead() {
+  const picks = actionPicks();
+  const n = picks.length;
+  const v = $('#verdict');
+  if (n === 0) {
+    v.textContent = '本页暂时没有优先关注条目。';
+  } else {
+    v.innerHTML = `本页有 <span class="num">${fmt(n)}</span> 条优先关注。`;
+  }
+  const total = EVENTS.length;
+  const paid = Number(STATS.paid || 0);
+  $('#leadNote').innerHTML =
+    `本页是公开静态快照：${fmt(CONTESTS.length)} 个赛事，${fmt(paid)} 个明确收费。` +
+    `推荐为本站按公开信息整理，非官方结论；${profileActive() ? '按你的本地画像，' : ''}留下 <b>${fmt(n)}</b> 个优先关注。` +
+    (AUTH.profile ? ' 已按本地资格隐藏需核实条目。' : '');
+  const watch = watchRows().length;
+  const rows = [
+    ['s', '优先关注', profileActive() ? '按你的画像' : '公开精选', n],
+    ['b', '可作备选', '需回官网核实', watch],
+  ];
+  $('#judge').innerHTML = rows.map(([cls, label, sub, num]) => `
+    <div class="judge-row ${cls}">
+      <span class="judge-label">${label}<i>${sub}</i></span>
+      <span class="judge-num">${fmt(num)}</span>
+    </div>`).join('');
+  $('#judgeFoot').textContent = '本站按公开信息排序，非官方结论；报名前以官网和学校通知为准。';
+}
+
+/* ── 匹配度剖面 ────────────────────────────────────── */
+function initScan() {
+  const bars = CONTESTS.slice().sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+  if (!bars.length) { $('#strip').hidden = true; return; }
+  const w = bars.length;
+  const rects = bars.map((e, i) => {
+    const score = Math.max(0, Math.min(100, Number(e.score) || 0));
+    const h = Math.max(0.9, score);
+    return `<rect class="b-${esc(e.tier || 'X')}" x="${(i + 0.16).toFixed(2)}" y="${(100 - h).toFixed(2)}" width="0.68" height="${h.toFixed(2)}"><title>${esc(cleanTitle(e.title))} · ${fmt(score)} 分 · ${esc(e.tier || '?')} 级</title></rect>`;
+  }).join('');
+  $('#strip').innerHTML =
+    `<svg viewBox="0 0 ${w} 100" preserveAspectRatio="none" role="img" aria-label="${w} 个赛事的站点匹配度排列，${RECS.length} 个过 ${PUSH} 分站点推送线">${rects}</svg>` +
+    `<div class="cut" style="bottom:${Math.max(0, Math.min(100, PUSH))}%"><span>站点推送线 ${PUSH}</span></div>`;
+  $('#scanTitle').textContent = `${w} 个赛事 · 站点匹配度`;
+
+  const counts = {S:0,A:0,B:0,C:0,X:0};
+  CONTESTS.forEach(e => { if (counts[e.tier] !== undefined) counts[e.tier] += 1; });
+  const labels = {S:'优先关注',A:'值得参加',B:'可练手',C:'暂不优先',X:'非赛事'};
+  $('#legend').innerHTML =
+    ['S','A','B','C','X'].map(t => `<span class="li"><i class="sw ${t}"></i>${t} ${labels[t]} <span class="n">${fmt(counts[t])}</span></span>`).join('') +
+    `<span class="cap">1 格 = 1 个赛事；柱子越高，站点匹配越强 · 柱色 = 等级</span>`;
+}
+
+/* ── 筛分依据 ──────────────────────────────────────── */
+function dossierHTML(e) {
+  const groups = [];
+  const add = (title, items) => {
+    const list = (items || []).filter(Boolean).slice(0, 6);
+    if (list.length) groups.push([title, list]);
+  };
+  const info = profileActive() ? eventMatch(e) : null;
+  const elig = eligibility(e);
+  add('资格范围', e.scope_note ? [e.scope_note] : []);
+  add('我的资格', elig.status === 'no' ? ['不符合：' + elig.reason] : elig.status === 'check' ? ['待确认：' + (elig.reason || '需回官网核对')] : AUTH.profile ? ['符合已填写画像'] : []);
+  add('我的画像命中', info ? info.hits : []);
+  add('避开项', info ? info.avoid : []);
+  add('规则依据', e.evidence);
+  add('公开信息', e.water_reasons);
+  add('标记', flagsOf(e));
+  const body = groups.length
+    ? groups.map(([h, items]) => `<div><h4>${esc(h)}</h4><ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')
+    : '<div><h4>依据</h4><ul><li>目前只有列表信息，建议直接打开原文核对。</li></ul></div>';
+  const links = (e.source_urls || []).filter(Boolean).slice(0, 3);
+  const linkHTML = links.map((u, i) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${i === 0 ? '打开原文' : '备用链接 ' + i}</a>`).join('');
+  return `<p class="dossier-lead">${esc(TIER_TEXT[e.tier] || e.tier || '未分级')} · ${profileActive() ? '我的匹配 ' + esc(displayScore(e)) + ' · ' : ''}本站分 ${esc(e.quality_score ?? '-')} · 公开信息 ${esc(e.water_score ?? 0)}</p>
+    <div class="dossier-body">${body}</div>
+    <div class="dossier-foot">${linkHTML || `<a class="btn sm" href="${esc(e.url || '#')}" target="_blank" rel="noopener">打开原文</a>`}
+      <span>${esc(sourceName(e))}${e.detail_fetched ? ' · 已抓详情' : ' · 仅列表信息'}${e.verified_at ? ' · 核验 ' + esc(e.verified_at) : ''}</span></div>`;
+}
+
+/* ── 行动项 ────────────────────────────────────────── */
+function actionCard(e) {
+  const flags = flagsOf(e).slice(0, 2);
+  const on = picked.has(e.id);
+  const info = profileActive() ? eventMatch(e) : null;
+  const lab = scoreLabel();
+  const elig = eligibility(e);
+  const badge = eligibilityBadge(e);
+  return `<article class="act lv-${esc(e.tier || 'X')}${elig.status === 'no' ? ' inelig' : ''}">
+    <div class="act-top">
+      <span class="seal t-${esc(e.tier || 'X')}">${esc(e.tier || '?')}</span>
+      <span class="act-status">${esc(e.tier === 'S' ? 'S 级 · 推送线以上' : (TIER_TEXT[e.tier] || '待核实'))}</span>
+      ${badge}
+      <span class="act-score">${lab} ${esc(displayScore(e))}</span>
+    </div>
+    <h3><a href="${esc(e.url || '#')}" target="_blank" rel="noopener">${esc(cleanTitle(e.title))}</a></h3>
+    <dl class="facts">
+      <div><dt>截止</dt><dd>${e.deadline ? `<span class="dd-date">${esc(shortDate(e.deadline))}</span><span class="dd-days ${daysClass(e)}">${esc(daysText(e))}</span>` : '<span class="dd-date">截止未标</span><span class="dd-days">需回官网确认</span>'}</dd></div>
+      <div><dt>费用</dt><dd>${esc(e.fee_text || '未标明')}</dd></div>
+      <div><dt>主办</dt><dd>${esc(orgText(e))}</dd></div>
+      <div><dt>类别</dt><dd>${esc([e.level, e.category].filter(Boolean).join(' · ') || '未分类')}</dd></div>
+    </dl>
+    <p class="why">${esc(whyText(e, info))}${elig.status === 'check' ? ' ' + esc(elig.reason) + '。' : ''}</p>
+    ${flags.length ? `<p class="act-flags">${flags.map(esc).join(' · ')}</p>` : ''}
+    <div class="dossier" data-panel="${esc(e.id)}"></div>
+    <div class="act-foot">
+      <a class="btn" href="${esc(e.url || '#')}" target="_blank" rel="noopener">打开原文</a>
+      <button class="btn ghost" type="button" data-dossier="${esc(e.id)}" aria-expanded="false">筛分依据</button>
+      <label class="pick-label act-pick"><input class="pick" type="checkbox" data-pick="${esc(e.id)}" ${on ? 'checked' : ''} aria-label="将《${esc(cleanTitle(e.title))}》加入日历"><span>${on ? '已加入' : '加入日历'}</span></label>
+      <span class="act-org">${esc(sourceName(e))}</span>
+    </div>
+  </article>`;
+}
+function renderActions() {
+  const grid = $('#actionGrid');
+  const picks = actionPicks();
+  grid.classList.remove('single', 'has-open');
+  if (!picks.length) {
+    grid.classList.add('single');
+    grid.innerHTML = profileActive()
+      ? '<div class="empty"><b>你的画像今天没有强匹配</b>可以补充兴趣标签，或先看下面的“适合我”和“可练手”。</div>'
+      : '<div class="empty"><b>今天没有硬凑的推荐</b>没有赛事达到推送线。先看看备选与说明，等下一次更新。</div>';
+    $('#actionsHint').textContent = profileActive() ? '0 条强匹配 · 可补充画像' : '0 条达到推送线';
+    syncPickControls();
+    return;
+  }
+  grid.innerHTML = picks.map(actionCard).join('');
+  if (picks.length === 1) grid.classList.add('single');
+  $('#actionsHint').textContent = profileActive()
+    ? `按你的画像 + 资格 · ${picks.length} 条`
+    : `${picks.length} 条站点精选${AUTH.profile ? '（已按资格过滤）' : ''} · 填本地画像后换成你的推荐`;
+  grid.querySelectorAll('[data-dossier]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.dossier;
+      const panel = grid.querySelector(`[data-panel="${CSS.escape(id)}"]`);
+      if (!panel) return;
+      if (!panel.innerHTML) panel.innerHTML = dossierHTML(BY_ID.get(id));
+      const open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起依据' : '筛分依据';
+      grid.classList.toggle('has-open', !!grid.querySelector('.dossier.open'));
+    });
+  });
+  syncPickControls();
+}
+
+/* ── 工具线索 ─────────────────────────────────────── */
+/* ── 列表 ──────────────────────────────────────────── */
+function tabDefs() {
+  const watch = watchRows().length;
+  const acts = actionPicks().length;
+  const defs = [['all', '全部', EVENTS.length]];
+  if (profileActive()) defs.push(['fit', '适合我', CONTESTS.filter(e => e.tier !== 'X' && (!AUTH.profile || eligibility(e).status !== 'no')).length]);
+  defs.push(['act', '行动项', acts], ['watch', '可作备选', watch]);
+  return defs;
+}
+function renderTierFilter() {
+  const box = $('#tierFilter');
+  if (!box) return;
+  const counts = {S:0, A:0, B:0};
+  EVENTS.forEach(e => { if (counts[e.tier] !== undefined) counts[e.tier] += 1; });
+  box.innerHTML = '<span class="tf-k">等级</span>' + ['S','A','B'].map(t =>
+    `<button class="tf tf-${t} ${tierFilter === t ? 'on' : ''}" type="button" data-tier="${t}" aria-pressed="${tierFilter === t}"><i></i>${t}<b>${counts[t]}</b></button>`
+  ).join('') + (tierFilter ? '<button class="tf-clear" type="button" data-tier="">清除</button>' : '');
+}
+function initTierFilter() {
+  const box = $('#tierFilter');
+  if (!box) return;
+  box.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-tier]');
+    if (!b) return;
+    const t = b.dataset.tier;
+    tierFilter = (t && tierFilter !== t) ? t : '';
+    renderTierFilter();
+    renderList();
+  });
+}
+function renderTabs() {
+  const sh = $('#scoreHead');
+  if (sh) sh.textContent = scoreLabel();
+  $('#tabs').innerHTML = tabDefs().map(([id, label, n]) =>
+    `<button class="tab ${tab === id ? 'on' : ''}" type="button" data-tab="${id}" aria-pressed="${tab === id}">${label}<span class="n">${fmt(n)}</span></button>`).join('');
+}
+function currentRows() {
+  let arr = EVENTS.slice();
+  if (tab === 'fit') arr = CONTESTS.filter(e => e.tier !== 'X' && (!AUTH.profile || eligibility(e).status !== 'no'));
+  else if (tab === 'act') arr = actionPicks();
+  else if (tab === 'watch') arr = watchRows();
+  if (tierFilter) arr = arr.filter(e => e.tier === tierFilter);
+  if (keyword) {
+    const k = keyword.toLowerCase();
+    arr = arr.filter(e => {
+      const hay = [e.title, e.organizer, e.author, e.category, e.level, (e.tags || []).join(' ')].join(' ');
+      return hay.toLowerCase().includes(k);
+    });
+  }
+  if (tab === 'fit') {
+    arr.sort((a, b) => (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9) || eventMatch(b).score - eventMatch(a).score || ((a.days_left ?? 999) - (b.days_left ?? 999)));
+    arr.sort((a, b) => ({'工具':0,'工具':1,'工具':2}[a.ai_tier] ?? 9) - ({'工具':0,'工具':1,'工具':2}[b.ai_tier] ?? 9) || (Number(b.ai_score) || 0) - (Number(a.ai_score) || 0));
+    arr.sort((a, b) => (Number(b.video_lead) || 0) - (Number(a.video_lead) || 0) || (Number(b.score) || 0) - (Number(a.score) || 0));
+  } else {
+    arr.sort((a, b) => (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9) || (Number(displayScore(b)) || 0) - (Number(displayScore(a)) || 0));
+  }
+  return arr;
+}
+function rowHTML(e) {
+  const flags = flagsOf(e).slice(0, 3);
+  const meta = [sourceName(e), e.category, e.level, e.organizer ? String(e.organizer).slice(0, 22) : ''].filter(Boolean).join(' · ');
+  const hasDl = Boolean(e.deadline);
+  const dateTxt = hasDl ? shortDate(e.deadline) : '截止未标';
+  const dayTxt = hasDl ? daysText(e) : '';
+  const dl = hasDl && e.days_left !== null && e.days_left !== undefined && e.days_left < 0;
+  const sc = displayScore(e);
+  const lab = scoreLabel();
+  const elig = eligibility(e);
+  const badge = eligibilityBadge(e);
+  return `<li class="row lv-${esc(e.tier || 'X')}${elig.status === 'no' ? ' inelig' : ''}" data-id="${esc(e.id)}">
+    <label class="row-pick"><input class="pick" type="checkbox" data-pick="${esc(e.id)}" ${picked.has(e.id) ? 'checked' : ''} title="加入日历" aria-label="将《${esc(cleanTitle(e.title))}》加入日历"></label>
+    <button class="row-main" type="button" aria-expanded="false" title="展开筛分依据">
+      <span class="tier-tag tier-${esc(e.tier || 'X')}">${esc(e.tier || '?')}</span>
+      <span class="row-body">
+        <span class="row-title">${esc(cleanTitle(e.title))}</span>
+        <span class="row-meta">${esc(meta)}${e.ai_tier ? ' · ' + esc(e.ai_tier) : ''} ${badge}</span>
+        <span class="row-mobile">${esc(dateTxt)}${dayTxt ? ' · ' + esc(dayTxt) : ''} · ${lab} ${esc(sc)}${flags.length ? ' · ' + esc(flags.join(' / ')) : ''}</span>
+      </span>
+      <span class="row-time ${daysClass(e)} ${dl ? 'soon' : ''}">${esc(dateTxt)}${dayTxt ? `<i>${esc(dayTxt)}</i>` : ''}</span>
+      <span class="row-score">${esc(sc)}</span>
+      <span class="row-more">＋</span>
+    </button>
+    <div class="dossier"></div>
+  </li>`;
+}
+function renderList() {
+  const rows = currentRows();
+  const shown = rows.slice(0, limit);
+  const qnow = keyword.trim();
+  const emptyMsg = qnow
+    ? `<li class="empty"><b>没有找到“${esc(qnow)}”</b>换个关键词，或清空搜索看看。</li>`
+    : tierFilter
+      ? `<li class="empty"><b>这个等级今天没有条目</b>点“清除”看全部，或换一个等级。</li>`
+      : `<li class="empty"><b>这一类今天没有条目</b>没有推荐，也比推一堆信息不足好。换一个筛选或清空搜索看看。</li>`;
+  $('#list').innerHTML = shown.length ? shown.map(rowHTML).join('') : emptyMsg;
+  const moreWrap = $('#moreWrap');
+  if (rows.length > limit) {
+    moreWrap.hidden = false;
+    $('#more').textContent = `显示更多（还有 ${rows.length - limit} 条）`;
+  } else {
+    moreWrap.hidden = true;
+  }
+}
+function bindList() {
+  $('#list').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.row-main');
+    if (!btn) return;
+    const li = btn.closest('.row');
+    const panel = li.querySelector('.dossier');
+    if (!panel.innerHTML) panel.innerHTML = dossierHTML(BY_ID.get(li.dataset.id));
+    const open = !li.classList.contains('open');
+    li.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.title = open ? '收起筛分依据' : '展开筛分依据';
+    panel.hidden = !open;
+    li.querySelector('.row-more').textContent = open ? '－' : '＋';
+  });
+  $('#tabs').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.tab');
+    if (!btn) return;
+    tab = btn.dataset.tab; limit = 60;
+    renderTabs(); renderList();
+  });
+  let timer = null;
+  $('#q').addEventListener('input', (ev) => {
+    keyword = ev.target.value.trim(); limit = 60;
+    clearTimeout(timer);
+    timer = setTimeout(renderList, 90);
+  });
+  $('#more').addEventListener('click', () => { limit += 90; renderList(); });
+}
+
+/* ── 临近截止 / 目录导航 / 条目定位 ─────────────────── */
+function focusEvent(id) {
+  const e = BY_ID.get(id);
+  if (!e) return;
+  tab = 'all';
+  tierFilter = '';
+  keyword = '';
+  limit = 60;
+  const q = $('#q');
+  if (q) q.value = '';
+  renderTabs();
+  renderTierFilter();
+  renderList();
+  let row = document.querySelector(`#list .row[data-id="${CSS.escape(id)}"]`);
+  if (!row) {
+    keyword = cleanTitle(e.title).slice(0, 18);
+    if (q) q.value = keyword;
+    renderList();
+    row = document.querySelector(`#list .row[data-id="${CSS.escape(id)}"]`);
+  }
+  if (!row) return;
+  row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!row.classList.contains('open')) row.querySelector('.row-main')?.click();
+}
+function renderDeadlineRail() {
+  const rail = $('#deadlineRail');
+  const list = $('#deadlineList');
+  if (!rail || !list) return;
+  const allSoon = CONTESTS
+    .filter(e => e.tier !== 'X' && e.days_left !== null && e.days_left !== undefined && e.days_left >= 0 && e.days_left <= 7 &&
+      (!AUTH.profile || eligibility(e).status !== 'no'))
+    .sort((a, b) => a.days_left - b.days_left || (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9));
+  const soon = allSoon.slice(0, 4);
+  if (!soon.length) { rail.hidden = true; return; }
+  rail.hidden = false;
+  $('#deadlineCount').textContent = allSoon.length > soon.length ? `${allSoon.length} 个 · 最近 ${soon.length} 个` : `${allSoon.length} 个待截止`;
+  list.innerHTML = soon.map(e => `<button class="dl dl-${esc(e.tier || 'X')}" type="button" data-event="${esc(e.id)}" title="${esc(cleanTitle(e.title))}">
+    <span class="dl-date">${esc(shortDate(e.deadline))}</span>
+    <span class="dl-title">${esc(cleanTitle(e.title))}</span>
+    <span class="dl-meta"><i class="dl-dot dl-${esc(e.tier || 'X')}"></i>${esc(e.tier || '?')} · ${esc(daysText(e))}</span>
+  </button>`).join('');
+}
+function initDeadlineRail() {
+  const rail = $('#deadlineRail');
+  if (!rail) return;
+  rail.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-event]');
+    if (b) focusEvent(b.dataset.event);
+  });
+}
+function initJumpNav() {
+  const links = [...document.querySelectorAll('.jump-links a[data-target]')];
+  if (!links.length) return;
+  const sections = links.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  let tick = 0;
+  const update = () => {
+    const y = window.scrollY + 90;
+    let current = sections[0];
+    for (const el of sections) {
+      if (el.offsetTop <= y) current = el;
+    }
+    links.forEach(a => {
+      const on = current && a.dataset.target === current.id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const onScroll = () => {
+    if (tick) return;
+    tick = requestAnimationFrame(() => { tick = 0; update(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  update();
+}
+
+/* ── 页脚 ──────────────────────────────────────────── */
+function initCredit() {
+  const n = $('#creditName');
+  const sc = $('#creditSchool');
+  if (n) n.textContent = AUTHOR.name;
+  if (sc) sc.textContent = AUTHOR.school;
+  document.documentElement.dataset.authorName = AUTHOR.name;
+  document.documentElement.dataset.authorSchool = AUTHOR.school;
+}
+function initFooter() {
+  const sources = DATA.source_status || [];
+  $('#srcs').innerHTML = sources.map(s => `<li><span class="${s.ok ? 'ok' : 'bad'}">${s.ok ? '正常' : '异常'}</span><span>${esc(s.name)}</span><span class="cnt">${s.count != null ? fmt(s.count) : '—'}</span></li>`).join('') || '<li>没有源状态记录</li>';
+  const errs = DATA.errors || [];
+  if (errs.length) {
+    const el = $('#errors');
+    el.hidden = false;
+    el.textContent = '本次采集异常：' + errs.slice(0, 3).join('；');
+  }
+  const gen = String(DATA.date || DATA.generated_at || '').replace('T', ' ').slice(0, 16);
+  $('#colophon').textContent = `生成于 ${gen} · 电脑 / 手机同页 · 公开静态快照，更新日期见报头 · © ${AUTHOR.year} ${AUTHOR.name}（${AUTHOR.school}）· 公开版 · 规则会误判，请以官网和学校通知为准`;
+}
+
+/* ── 主题 ──────────────────────────────────────────── */
+function initTheme() {
+  const btn = $('#theme');
+  const root = document.documentElement;
+  let saved = null;
+  try { saved = localStorage.getItem('radar-theme-v2'); } catch (e) {}
+  const apply = (mode) => {
+    root.dataset.theme = mode;
+    btn.textContent = mode === 'ink' ? '日间' : '夜间';
+    btn.setAttribute('aria-pressed', mode === 'ink' ? 'true' : 'false');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', mode === 'ink' ? '#121714' : '#E9EAE1');
+  };
+  // 默认深色；只有用户主动切到日间时才保存 paper。
+  apply(saved === 'paper' ? 'paper' : 'ink');
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'ink' ? 'paper' : 'ink';
+    apply(next);
+    try { localStorage.setItem('radar-theme-v2', next); } catch (e) {}
+  });
+}
+
+initTheme();
+loadProfileState();
+initMasthead();
+if (profileActive()) tab = 'fit';
+profileWasActive = profileActive();
+renderLead();
+initScan();
+renderActions();
+initCalendar();
+renderDeadlineRail();
+renderTabs();
+renderTierFilter();
+renderList();
+bindList();
+initCredit();
+initFooter();
+initLocalEligibilityUI();
+initProfileUI();
+initSettings();
+initLocalDataUI();
+initModals();
+initTierFilter();
+initDeadlineRail();
+initJumpNav();
+initLocalMode();
+loadPicks();
+</script>
+</body>
+</html>
