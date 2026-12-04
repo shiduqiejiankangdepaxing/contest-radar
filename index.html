@@ -757,9 +757,110 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
   .strip svg{animation:none}
   .act,.row-main{break-inside:avoid}
 }
+
+/* ── 开屏动画 ─────────────────────────────────────── */
+html.splash-lock, html.splash-lock body{overflow:hidden}
+#splash{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(133,194,165,.13), transparent 54%),
+    var(--paper);
+  color:var(--ink);overflow:hidden;
+  transition:opacity .55s ease, visibility 0s linear .55s;
+}
+#splash::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 45%, #000 0 34%, transparent 76%);
+}
+#splash::after{
+  content:"RADAR / 2026";position:absolute;left:24px;bottom:20px;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;color:var(--faint);
+  opacity:.8;
+}
+#splash.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{position:relative;z-index:1;text-align:center;padding:28px 20px;max-width:620px}
+.splash-radar{
+  position:relative;width:126px;height:126px;margin:0 auto 26px;border-radius:50%;
+  border:1px solid var(--rule-strong);
+  background:
+    radial-gradient(circle, transparent 0 18%, var(--rule) 18.5% 19%, transparent 19.6% 46%, var(--rule) 46.5% 47%, transparent 47.6% 74%, var(--rule) 74.5% 75%, transparent 75.6%);
+  box-shadow:0 0 0 10px rgba(133,194,165,.035), 0 0 54px rgba(133,194,165,.08);
+}
+.splash-radar::before{
+  content:"";position:absolute;inset:7px;border:1px solid var(--rule);
+  border-radius:50%;opacity:.6;
+}
+.splash-sweep{
+  position:absolute;inset:-1px;border-radius:50%;
+  background:conic-gradient(from 0deg, transparent 0 64%, rgba(133,194,165,.18) 78%, rgba(133,194,165,.65) 94%, var(--pine) 100%);
+  -webkit-mask:radial-gradient(circle, transparent 0 53%, #000 55%);
+  mask:radial-gradient(circle, transparent 0 53%, #000 55%);
+  animation:splash-sweep 1.7s linear infinite;
+}
+.splash-core{
+  position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
+  border-radius:50%;background:var(--pine);box-shadow:0 0 0 4px rgba(133,194,165,.12), 0 0 18px var(--pine);
+}
+.splash-radar::after{
+  content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;
+  border-radius:50%;border:1px solid var(--pine);opacity:0;
+  animation:splash-ping 1.7s ease-out infinite;
+}
+.splash-kicker{
+  margin:0 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.26em;
+  color:var(--muted);text-transform:uppercase;
+}
+.splash-title{
+  margin:0;font-family:var(--serif);font-size:clamp(42px,7vw,76px);font-weight:700;
+  line-height:1;letter-spacing:.16em;text-indent:.16em;color:var(--ink);
+  animation:splash-title-in .9s var(--ease) both;
+}
+.splash-sub{
+  margin:14px 0 0;font-family:var(--serif);font-size:13px;letter-spacing:.12em;
+  color:var(--muted);animation:splash-fade-in .8s .25s var(--ease) both;
+}
+.splash-track{
+  width:156px;height:2px;margin:30px auto 0;background:var(--rule);overflow:hidden;
+  animation:splash-fade-in .6s .35s var(--ease) both;
+}
+.splash-track i{display:block;width:42%;height:100%;background:var(--seal);animation:splash-track 1.7s var(--ease) both}
+.splash-skip{
+  margin:18px 0 0;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;
+  color:var(--faint);opacity:.75;
+}
+@keyframes splash-sweep{to{transform:rotate(360deg)}}
+@keyframes splash-ping{0%{transform:scale(.7);opacity:.65}80%,100%{transform:scale(5.2);opacity:0}}
+@keyframes splash-title-in{from{opacity:0;transform:translateY(12px);letter-spacing:.3em}to{opacity:1;transform:none;letter-spacing:.16em}}
+@keyframes splash-fade-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes splash-track{from{transform:translateX(-110%)}to{transform:translateX(265%)}}
+@media(max-width:560px){
+  .splash-radar{width:100px;height:100px;margin-bottom:22px}
+  .splash-title{font-size:44px}
+  .splash-sub{font-size:12px;letter-spacing:.08em}
+  .splash-kicker{font-size:8px;letter-spacing:.2em}
+}
+@media(prefers-reduced-motion:reduce){
+  .splash-sweep,.splash-radar::after,.splash-title,.splash-sub,.splash-track,.splash-track i{animation:none}
+  .splash-sweep{opacity:.35}
+}
 </style>
 </head>
 <body>
+<div id="splash" role="presentation" aria-hidden="true">
+  <div class="splash-inner">
+    <div class="splash-radar" aria-hidden="true"><span class="splash-sweep"></span><span class="splash-core"></span></div>
+    <p class="splash-kicker">Contest Radar · Public Edition</p>
+    <h2 class="splash-title">竞赛雷达</h2>
+    <p class="splash-sub">把今天值得投的赛事，先筛一遍。</p>
+    <div class="splash-track" aria-hidden="true"><i></i></div>
+    <p class="splash-skip">点击任意处跳过</p>
+  </div>
+</div>
+<noscript><style>#splash{display:none!important}html.splash-lock,html.splash-lock body{overflow:auto!important}</style></noscript>
 <a class="skip" href="#actions">跳到今日行动</a>
 <div class="wrap" id="top">
   <header class="masthead">
@@ -811,7 +912,10 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
     </div>
   </div>
 
-  <main>
+  
+
+<main>
+
     <section class="lead">
       <div class="lead-main">
         <h2 class="verdict" id="verdict"></h2>
@@ -2684,6 +2788,36 @@ initDeadlineRail();
 initJumpNav();
 initLocalMode();
 loadPicks();
+</script>
+
+<script>
+(() => {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  const KEY = 'radar-splash-seen-v1';
+  let seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen || reduce) { splash.remove(); return; }
+  const root = document.documentElement;
+  root.classList.add('splash-lock');
+  let closed = false;
+  const done = () => {
+    if (closed) return;
+    closed = true;
+    splash.classList.add('is-done');
+    root.classList.remove('splash-lock');
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    window.setTimeout(() => splash.remove(), 650);
+  };
+  const timer = window.setTimeout(done, 1850);
+  splash.addEventListener('pointerdown', done, {passive: true});
+  splash.addEventListener('touchstart', done, {passive: true});
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') done();
+  });
+  window.addEventListener('pagehide', () => window.clearTimeout(timer), {once: true});
+})();
 </script>
 </body>
 </html>
